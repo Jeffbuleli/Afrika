@@ -117,8 +117,8 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
         if (json.error === "operator_mismatch") setErr(t.errMismatch);
         else if (json.error === "africell_unsupported") setErr(t.errAfricell);
         else if (json.error === "invalid_amount" && json.message) setErr(json.message);
-        else if (json.error === "payment_rejected" && json.message) setErr(json.message);
-        else setErr(json.message || `${t.errPay} (${json.error || res.status})`);
+        else if (json.message) setErr(json.message);
+        else setErr(`${t.errPay} (${json.error || res.status})`);
         return;
       }
       router.push(

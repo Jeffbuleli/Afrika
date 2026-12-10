@@ -50,6 +50,7 @@ COPY --from=builder /app/node_modules/bcryptjs ./node_modules/bcryptjs
 COPY --from=builder /app/data/africa-insight.db ./docker-seed/africa-insight.db
 COPY --from=builder /app/content/homepage-curation.json ./content/homepage-curation.json
 COPY ops/vps/docker-entrypoint.sh /app/docker-entrypoint.sh
+COPY ops/vps/ensure-db-schema.js /app/ensure-db-schema.js
 
 RUN chmod +x /app/docker-entrypoint.sh \
   && mkdir -p /app/data /app/public/uploads \

@@ -25,6 +25,11 @@ PawaPay rejects deposits when the **provider id does not match the phone prefix*
 - Mixing currency and amount (e.g. USD + 20 000) returns `invalid_amount` — the form resets presets when switching currency.
 - If USD is rejected by PawaPay for your merchant, try **CDF** (common on DRC wallets).
 
+## Production DB
+
+- Live SQLite is on the Docker volume `africa_data`. New tables (e.g. `support_momo_deposits`) are created at container start via `ops/vps/ensure-db-schema.js` (also baked into the image).
+- If deploy Docker build failed (TypeScript), the site keeps the old image — MoMo routes may 500 until a green deploy lands.
+
 ## Debug
 
 - Init refused: response `message` carries PawaPay `failureReason` when present.

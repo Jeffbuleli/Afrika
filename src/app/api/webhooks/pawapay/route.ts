@@ -30,7 +30,7 @@ export async function POST(req: Request) {
   try {
     const parsed = parseSupportMomoDepositCallback(req, body);
     const existing = await db
-      .select({ id: supportMomoDeposits.id })
+      .select({ depositId: supportMomoDeposits.depositId })
       .from(supportMomoDeposits)
       .where(eq(supportMomoDeposits.depositId, parsed.depositId))
       .limit(1);

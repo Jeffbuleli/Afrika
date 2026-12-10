@@ -77,14 +77,33 @@ export async function POST(req: Request) {
 
   const depositId = randomUUID();
 
-  await db.insert(supportMomoDeposits).values({
-    depositId,
-    phone,
-    provider: method,
-    currency,
-    amount: String(amount),
-    status: "INITIATED",
-  });
+  try {
+    await db.insert(supportMomoDeposits).values({
+      depositId,
+      phone,
+      provider: method,
+      currency,
+      amount: String(amount),
+      status: "INITIATED",
+    });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "db_error";
+    console.error("[support-momo] db insert failed", depositId, msg);
+    if (/no such table|support_momo_deposits/i.test(msg)) {
+      return NextResponse.json(
+        {
+          error: "payment_unconfigured",
+          message:
+            "Service paiement en maintenance (base de données) — réessayez plus tard.",
+        },
+        { status: 503 },
+      );
+    }
+    return NextResponse.json(
+      { error: "server_error", message: msg },
+      { status: 500 },
+    );
+  }
 
   try {
     const providerId = toPawapayProviderId(method);
