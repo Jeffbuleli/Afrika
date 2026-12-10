@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { InstallAppPrompt } from "@/components/InstallAppPrompt";
+import { SupportReminderBar } from "@/components/support/SupportReminderBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { VisitBeacon } from "@/components/VisitBeacon";
@@ -27,6 +28,7 @@ export default async function LocaleLayout({
       </main>
       <SiteFooter locale={locale} />
       <InstallAppPrompt locale={locale} />
+      <SupportReminderBar locale={locale} />
     </>
   );
 }

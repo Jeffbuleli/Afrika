@@ -1,21 +1,30 @@
 {
-  "hero": "drc-cobalt-copper-operational-copperbelt-oct-2026",
+  "hero": "machumbi-hill-sees-four-clashes-in-one-week",
+  "mix": {
+    "DRC": 8,
+    "RWANDA": 6,
+    "SUDAN": 3,
+    "UGANDA": 2,
+    "OTHER": 1
+  },
   "ordered": [
     {
       "slot": 1,
-      "slug": "drc-cobalt-copper-operational-copperbelt-oct-2026",
+      "slug": "machumbi-hill-sees-four-clashes-in-one-week",
       "country": "DRC",
-      "category": "economie",
-      "title_en": "DRC cobalt and copper: what is operational on the copperbelt - and what remains announced ",
-      "image": "/covers/Kamoto_Mine_panoramio_goodhope_pilot.jpg"
+      "category": "securite",
+      "title_en": "Machumbi Hill Sees Four Clashes In One Week",
+      "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
+      "imageScore": 23.0
     },
     {
       "slot": 2,
-      "slug": "kagame-says-fdlr-threat-keeps-rwanda-engaged-in-eastern-congo-crisis",
+      "slug": "rwanda-raises-policy-rate-to-8-75-percent-as-inflation-stays-elevated",
       "country": "RWANDA",
-      "category": "politique",
-      "title_en": "Kagame Says FDLR Threat Keeps Rwanda Engaged In Eastern Congo Crisis",
-      "image": "/covers/1280px-Paul_Kagame__2018-06-13_.jpg"
+      "category": "economie",
+      "title_en": "Rwanda Raises Policy Rate To 8.75 Percent As Inflation Stays Elevated",
+      "image": "/covers/1280px-An_aerial_of_Kigali_Convention_Center_on_June_19__201_8a0e5f11cc.jpg",
+      "imageScore": 32.0
     },
     {
       "slot": 3,
@@ -23,96 +32,161 @@
       "country": "SUDAN",
       "category": "economie",
       "title_en": "Sudan Forms Crisis Cell As Pound Hits Record Low",
-      "image": "/covers/1280px-Al_Taif__Khartoum__Sudan_-_panoramio.jpg"
+      "image": "/covers/1280px-Al_Taif__Khartoum__Sudan_-_panoramio.jpg",
+      "imageScore": 32.0
     },
     {
       "slot": 4,
-      "slug": "museveni-opens-125-million-roofings-steel-plant-in-namanve",
-      "country": "UGANDA",
-      "category": "economie",
-      "title_en": "Museveni Opens $125 Million Roofings Steel Plant In Namanve",
-      "image": "/covers/Yoweri_Museveni_September_2015.jpg"
-    },
-    {
-      "slot": 5,
-      "slug": "walikale-villages-empty-as-fighting-spreads-in-eastern-drc",
-      "country": "DRC",
-      "category": "securite",
-      "title_en": "Walikale Villages Empty As Fighting Spreads In Eastern DRC",
-      "image": "/covers/Kivu_Goma_and_Rubavu_On_Rwanda_Side.jpg"
-    },
-    {
-      "slot": 6,
-      "slug": "rwanda-raises-policy-rate-to-8-75-percent-as-inflation-stays-elevated",
-      "country": "RWANDA",
-      "category": "economie",
-      "title_en": "Rwanda Raises Policy Rate To 8.75 Percent As Inflation Stays Elevated",
-      "image": "/covers/1280px-An_aerial_of_Kigali_Convention_Center_on_June_19__201_8a0e5f11cc.jpg"
-    },
-    {
-      "slot": 7,
-      "slug": "us-pushes-un-to-expand-sudan-arms-embargo-to-drones",
-      "country": "SUDAN",
-      "category": "politique",
-      "title_en": "US Pushes UN To Expand Sudan Arms Embargo To Drones",
-      "image": "/covers/1280px-Headquarters_of_the_United_Nations__New_York_City__20231001_1103_1006.jpg"
-    },
-    {
-      "slot": 8,
       "slug": "eacop-nears-completion-as-oil-developers-emphasize-environmental-restora-325f81",
       "country": "UGANDA",
       "category": "economie",
       "title_en": "EACOP Nears Completion As Oil Developers Emphasize Environmental Restoration",
-      "image": "/covers/1280px-Lake_Victoria-_Kampala-Uganda_1.jpg"
+      "image": "/covers/1280px-Lake_Victoria-_Kampala-Uganda_1.jpg",
+      "imageScore": 23.0
+    },
+    {
+      "slot": 5,
+      "slug": "mali-malian-armed-forces-conduct-multiple-airstrikes-in-s-gou-and-mopt",
+      "country": "MALI",
+      "category": "securite",
+      "title_en": "Mali | Malian Armed Forces Conduct Multiple Airstrikes in Ségou and Mopti",
+      "image": "/covers/1280px-Al_Taif__Khartoum__Sudan_-_panoramio.jpg",
+      "imageScore": 24.0
+    },
+    {
+      "slot": 6,
+      "slug": "kautu-repels-an-frn-night-attack-at-the-masisi-walikale-gate",
+      "country": "DRC",
+      "category": "securite",
+      "title_en": "Kautu Repels An FRN Night Attack At The Masisi-Walikale Gate",
+      "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
+      "imageScore": 23.0
+    },
+    {
+      "slot": 7,
+      "slug": "outgoing-rwanda-envoy-to-poland-credited-with-deepening-bilateral-ties",
+      "country": "RWANDA",
+      "category": "politique",
+      "title_en": "Outgoing Rwanda Envoy To Poland Credited With Deepening Bilateral Ties",
+      "image": "/covers/1280px-An_aerial_of_Kigali_Convention_Center_on_June_19__201_8a0e5f11cc.jpg",
+      "imageScore": 32.0
+    },
+    {
+      "slot": 8,
+      "slug": "chad-blocks-desert-routes-used-by-sudanese-armed-groups",
+      "country": "SUDAN",
+      "category": "securite",
+      "title_en": "Chad Blocks Desert Routes Used By Sudanese Armed Groups",
+      "image": "/covers/1280px-Al_Taif__Khartoum__Sudan_-_panoramio.jpg",
+      "imageScore": 32.0
     },
     {
       "slot": 9,
-      "slug": "angolan-president-warns-eastern-drc-conflict-could-spill-across-great-la-3567a4",
-      "country": "DRC",
-      "category": "politique",
-      "title_en": "Angolan President Warns Eastern DRC Conflict Could Spill Across Great Lakes",
-      "image": "/covers/1280px-Chuduku_in_Goma.jpg"
+      "slug": "high-costs-and-information-gaps-slow-solar-uptake-among-farmers",
+      "country": "UGANDA",
+      "category": "economie",
+      "title_en": "High Costs And Information Gaps Slow Solar Uptake Among Farmers",
+      "image": "/covers/1280px-Lake_Victoria-_Kampala-Uganda_2.jpg",
+      "imageScore": 23.0
     },
     {
       "slot": 10,
-      "slug": "rwandair-adds-airbus-a330-200-to-support-long-haul-expansion",
-      "country": "RWANDA",
-      "category": "economie",
-      "title_en": "RwandAir Adds Airbus A330-200 To Support Long-Haul Expansion",
-      "image": "/covers/An_aerial_view_of_new_look_of_Rwanda_Parliament_Building_in_Kimihurura__Kigali_on_May_16__.jpg"
+      "slug": "vukuka-losse-death-roll-reaches-eleven-after-late-finds",
+      "country": "DRC",
+      "category": "securite",
+      "title_en": "Vukuka-Losse Death Roll Reaches Eleven After Late Finds",
+      "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
+      "imageScore": 23.0
     },
     {
       "slot": 11,
-      "slug": "rsf-claims-capture-of-key-army-bases-in-blue-nile",
-      "country": "SUDAN",
-      "category": "securite",
-      "title_en": "RSF Claims Capture Of Key Army Bases In Blue Nile",
-      "image": "/covers/1280px-Sudan._Khartoum._Bridge_across_Blue_Nile_from_Khartou_551d47473a.jpg"
+      "slug": "ghanaian-vice-president-engages-diaspora-community-in-kigali",
+      "country": "RWANDA",
+      "category": "politique",
+      "title_en": "Ghanaian Vice President Engages Diaspora Community In Kigali",
+      "image": "/covers/1280px-Paul_Kagame_2014.jpg",
+      "imageScore": 26.0
     },
     {
       "slot": 12,
-      "slug": "bobi-wine-backs-olara-otunnu-for-un-secretary-general-bid",
-      "country": "UGANDA",
-      "category": "politique",
-      "title_en": "Bobi Wine Backs Olara Otunnu For UN Secretary-General Bid",
-      "image": "/covers/KampalaSkyline.jpg"
+      "slug": "central-bank-launches-platform-to-track-foreign-capital-flows",
+      "country": "SUDAN",
+      "category": "economie",
+      "title_en": "Central Bank Launches Platform To Track Foreign Capital Flows",
+      "image": "/covers/1280px-Al_Taif__Khartoum__Sudan_-_panoramio.jpg",
+      "imageScore": 32.0
     },
     {
       "slot": 13,
-      "slug": "ebola-crisis-deepens-as-un-and-who-seek-access-to-conflict-zones",
+      "slug": "minaku-leaves-detention-under-controlled-judicial-liberty",
       "country": "DRC",
-      "category": "societe",
-      "title_en": "Ebola Crisis Deepens As UN And WHO Seek Access To Conflict Zones",
-      "image": "/covers/Ebola_virus_virion.jpg"
+      "category": "justice",
+      "title_en": "Minaku Leaves Detention Under Controlled Judicial Liberty",
+      "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
+      "imageScore": 23.0
     },
     {
       "slot": 14,
-      "slug": "african-union-backs-sudan-dialogue-plan-as-civilian-blocs-object",
-      "country": "SUDAN",
+      "slug": "kagame-says-fdlr-threat-keeps-rwanda-engaged-in-eastern-congo-crisis",
+      "country": "RWANDA",
       "category": "politique",
-      "title_en": "African Union Backs Sudan Dialogue Plan As Civilian Blocs Object",
-      "image": "/covers/1280px-Chairman_of_the_Sovereignty_Council_of_Sudan_Abdel_Fa_55de66e285.jpg"
+      "title_en": "Kagame Says FDLR Threat Keeps Rwanda Engaged In Eastern Congo Crisis",
+      "image": "/covers/1280px-Paul_Kagame__2018-06-13_.jpg",
+      "imageScore": 26.0
+    },
+    {
+      "slot": 15,
+      "slug": "kindu-nurses-strike-cuts-the-hospital-to-about-twenty-patients",
+      "country": "DRC",
+      "category": "societe",
+      "title_en": "Kindu Nurses' Strike Cuts The Hospital To About Twenty Patients",
+      "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
+      "imageScore": 23.0
+    },
+    {
+      "slot": 16,
+      "slug": "ghanaian-vice-president-arrives-in-kigali-for-africa-governance-forum",
+      "country": "RWANDA",
+      "category": "politique",
+      "title_en": "Ghanaian Vice President Arrives In Kigali For Africa Governance Forum",
+      "image": "/covers/1280px-Paul_Kagame_MSC_2017.jpg",
+      "imageScore": 26.0
+    },
+    {
+      "slot": 17,
+      "slug": "wazalendo-offensive-on-burubi-hills-paralyzes-kashebere",
+      "country": "DRC",
+      "category": "securite",
+      "title_en": "Wazalendo Offensive On Burubi Hills Paralyzes Kashebere",
+      "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
+      "imageScore": 23.0
+    },
+    {
+      "slot": 18,
+      "slug": "rwanda-backs-electric-motorcycles-with-rwf4-5-billion-financing-deal",
+      "country": "RWANDA",
+      "category": "economie",
+      "title_en": "Rwanda Backs Electric Motorcycles With Rwf4.5 Billion Financing Deal",
+      "image": "/covers/1280px-Paul_Kagame_MSC_2017.jpg",
+      "imageScore": 26.0
+    },
+    {
+      "slot": 19,
+      "slug": "frn-shelling-from-kibati-and-kashebere-kills-child-at-kangati",
+      "country": "DRC",
+      "category": "securite",
+      "title_en": "FRN Shelling From Kibati And Kashebere Kills Child At Kangati",
+      "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
+      "imageScore": 23.0
+    },
+    {
+      "slot": 20,
+      "slug": "corap-demands-publication-of-perenco-environmental-audit-at-muanda",
+      "country": "DRC",
+      "category": "economie",
+      "title_en": "CORAP Demands Publication Of Perenco Environmental Audit At Muanda",
+      "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
+      "imageScore": 23.0
     }
-  ],
-  "note": "Nov 2026: GoodHope DRC copperbelt pilot hero (replaces Minembwe ceasefire verification)."
+  ]
 }

@@ -11,11 +11,17 @@ import {
   getCategories,
   getFeaturedArticles,
   getPublishedArticles,
+  getPublishedArticlesBySlugs,
 } from "@/lib/articles";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { SITE_NAME, siteDescription, siteUrl } from "@/lib/site";
 import { pageAlternates, pageShareImageUrl, shareImages } from "@/lib/seo";
 import { homeKeywords } from "@/lib/seo-keywords";
+import {
+  loadHomeCuration,
+  orderByCurationSlugs,
+  pickWeighted,
+} from "@/lib/home-curation";
 
 /** Homepage country importance: DRC first, then Rwanda, Sudan, Uganda, Mali, Djibouti, Burkina. */
 const COUNTRY_PRIORITY = [
@@ -79,60 +85,6 @@ function countryScore(country: string | null | undefined) {
   return idx === -1 ? 50 : idx;
 }
 
-/** Round-robin pick across countries for a varied rail / ticker. */
-function pickBalanced(
-  pool: HomeArticle[],
-  count: number,
-  preferFeatured = true,
-): HomeArticle[] {
-  const buckets = new Map<string, HomeArticle[]>();
-  for (const a of pool) {
-    const key = (a.country || "OTHER").toUpperCase();
-    if (!buckets.has(key)) buckets.set(key, []);
-    buckets.get(key)!.push(a);
-  }
-  for (const list of buckets.values()) {
-    list.sort((a, b) => {
-      const byDate = (b.publishedAt || "").localeCompare(a.publishedAt || "");
-      if (byDate !== 0) return byDate;
-      if (preferFeatured) {
-        const fa = a.featured ? 0 : 1;
-        const fb = b.featured ? 0 : 1;
-        if (fa !== fb) return fa - fb;
-      }
-      return countryScore(a.country) - countryScore(b.country);
-    });
-  }
-
-  const order = [
-    ...COUNTRY_PRIORITY.filter((c) => buckets.has(c)),
-    ...[...buckets.keys()].filter(
-      (c) => !COUNTRY_PRIORITY.includes(c as (typeof COUNTRY_PRIORITY)[number]),
-    ),
-  ];
-  const pointers = Object.fromEntries(order.map((c) => [c, 0]));
-  const picked: HomeArticle[] = [];
-  const used = new Set<string>();
-
-  while (picked.length < count) {
-    let progressed = false;
-    for (const c of order) {
-      const list = buckets.get(c) || [];
-      while (pointers[c] < list.length) {
-        const next = list[pointers[c]++];
-        if (used.has(next.slug)) continue;
-        picked.push(next);
-        used.add(next.slug);
-        progressed = true;
-        break;
-      }
-      if (picked.length >= count) break;
-    }
-    if (!progressed) break;
-  }
-  return picked;
-}
-
 export default async function HomePage({
   params,
 }: {
@@ -142,9 +94,13 @@ export default async function HomePage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
 
-  const [featuredList, articles, categories] = await Promise.all([
+  const curationPreview = loadHomeCuration();
+  const curationSlugsPreview = curationPreview?.ordered.map((r) => r.slug) ?? [];
+
+  const [featuredList, articles, curatedRows, categories] = await Promise.all([
     getFeaturedArticles(locale, 20),
     getPublishedArticles(locale, TOP_FEED),
+    getPublishedArticlesBySlugs(locale, curationSlugsPreview),
     getCategories(),
   ]);
 
@@ -157,21 +113,38 @@ export default async function HomePage({
 
   // Merge curated featured into the home feed so Mali/Djibouti slots are not dropped by date cap.
   const bySlug = new Map<string, HomeArticle>();
-  for (const a of [...featuredList, ...articles]) {
+  for (const a of [...curatedRows, ...featuredList, ...articles]) {
     if (!bySlug.has(a.slug)) bySlug.set(a.slug, a);
   }
   const feed = [...bySlug.values()];
 
-  const ranked = [...feed].sort((a, b) => {
-    const byDate = (b.publishedAt || "").localeCompare(a.publishedAt || "");
-    if (byDate !== 0) return byDate;
-    const fa = a.featured ? 0 : 1;
-    const fb = b.featured ? 0 : 1;
-    if (fa !== fb) return fa - fb;
-    return countryScore(a.country) - countryScore(b.country);
-  });
+  const curation = curationPreview;
+  const curationSlugs = curationSlugsPreview;
 
-  const lead = ranked[0];
+  const ranked = orderByCurationSlugs(
+    [...feed].sort((a, b) => {
+      const byDate = (b.publishedAt || "").localeCompare(a.publishedAt || "");
+      if (byDate !== 0) return byDate;
+      const fa = a.featured ? 0 : 1;
+      const fb = b.featured ? 0 : 1;
+      if (fa !== fb) return fa - fb;
+      return countryScore(a.country) - countryScore(b.country);
+    }),
+    curationSlugs.length ? curationSlugs : [],
+  );
+
+  const bySlugFeed = new Map(feed.map((a) => [a.slug, a]));
+  const curatedRail =
+    curationSlugs.length > 0
+      ? curationSlugs
+          .map((slug) => bySlugFeed.get(slug))
+          .filter((a): a is HomeArticle => Boolean(a))
+      : [];
+
+  const lead =
+    (curation?.hero && bySlugFeed.get(curation.hero)) ||
+    curatedRail[0] ||
+    ranked[0];
 
   if (!lead) {
     return (
@@ -181,35 +154,33 @@ export default async function HomePage({
     );
   }
 
-  const rest = ranked.filter((a) => a.slug !== lead.slug);
-  // Slot 2: strongest Rwanda if available, else balanced pick
-  const rwandaSecond = rest.find(
-    (a) => (a.country || "").toUpperCase() === "RWANDA",
-  );
+  const usedSlugs = new Set<string>([lead.slug]);
+  const poolAfterLead =
+    curatedRail.length > 1
+      ? curatedRail.filter((a) => a.slug !== lead.slug)
+      : ranked.filter((a) => a.slug !== lead.slug);
 
-  const sidePool = rest.filter((a) => a.slug !== rwandaSecond?.slug);
-  const sideRest = pickBalanced(sidePool, 3, true);
-  const side = [rwandaSecond, ...sideRest].filter(Boolean).slice(0, 4) as HomeArticle[];
-
-  const usedSlugs = new Set([lead.slug, ...side.map((a) => a.slug)]);
-  const trio = pickBalanced(
-    rest.filter((a) => !usedSlugs.has(a.slug)),
+  const side = pickWeighted(poolAfterLead, 4, usedSlugs);
+  const trio = pickWeighted(
+    poolAfterLead.filter((a) => !usedSlugs.has(a.slug)),
     3,
-    true,
+    usedSlugs,
   );
 
-  const tickerPool = ranked.filter(
-    (a) =>
-      a.slug === lead.slug ||
-      a.featured ||
-      HOME_PRIORITY.has((a.country || "").toUpperCase()),
-  );
+  const tickerPool =
+    curatedRail.length > 0
+      ? curatedRail
+      : ranked.filter(
+          (a) =>
+            a.featured ||
+            HOME_PRIORITY.has((a.country || "").toUpperCase()),
+        );
   const tickerPicked = [
     lead,
-    ...pickBalanced(
+    ...pickWeighted(
       tickerPool.filter((a) => a.slug !== lead.slug),
       11,
-      true,
+      new Set([lead.slug]),
     ),
   ];
   const tickerItems = tickerPicked.slice(0, 12).map((a) => ({

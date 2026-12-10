@@ -101,13 +101,11 @@ export default async function LegalPage({ params }: Props) {
           <section>
             <h2 className="text-lg font-semibold text-navy">Soutien volontaire</h2>
             <p className="mt-3 text-ink-soft">
-              Les contributions (Mobile Money via PawaPay, stablecoins) sont
-              optionnelles et servent à couvrir l&apos;hébergement et la sécurité.
-              L&apos;accès aux articles reste gratuit. Adresses et réseaux officiels :{" "}
+              Dons optionnels (mobile money, stablecoins) :{" "}
               <Link href="/fr/support" className="text-accent-deep hover:underline">
-                page Soutenir
+                Soutenir
               </Link>
-              .
+              . Articles gratuits.
             </p>
           </section>
 
@@ -190,13 +188,11 @@ export default async function LegalPage({ params }: Props) {
           <section>
             <h2 className="text-lg font-semibold text-navy">Voluntary support</h2>
             <p className="mt-3 text-ink-soft">
-              Optional contributions (mobile money via PawaPay, stablecoins) help
-              pay for hosting and security. Articles remain free to read. Official
-              addresses and networks:{" "}
+              Optional gifts (mobile money, stablecoins):{" "}
               <Link href="/en/support" className="text-accent-deep hover:underline">
-                Support page
+                Support
               </Link>
-              .
+              . Articles stay free.
             </p>
           </section>
 

@@ -17,6 +17,7 @@ import { formatExcerpt } from "@/lib/excerpt";
 import { articleShareImageUrl, pageAlternates, shareImages } from "@/lib/seo";
 import { articleKeywords } from "@/lib/seo-keywords";
 import { renderArticleMarkdown } from "@/lib/markdown";
+import { ArticleReadTracker } from "@/components/support/SupportReminderBar";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -109,6 +110,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <article key={`${locale}-${slug}`} lang={locale}>
+      <ArticleReadTracker />
       <JsonLd
         data={articleJsonLd({
           title: article.title,

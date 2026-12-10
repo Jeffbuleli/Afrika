@@ -55,9 +55,17 @@ export function cryptoRails(): CryptoRail[] {
   ];
 }
 
-export function pawapaySupportUrl(): string {
-  return (
-    process.env.NEXT_PUBLIC_PAWAPAY_SUPPORT_URL?.trim() ||
-    "https://www.mcbuleli.org/contact"
-  );
+export function momoAmountPresets(currency: "USD" | "CDF"): number[] {
+  return currency === "CDF" ? [5000, 10000, 25000] : [5, 10, 20];
 }
+
+export function pawapaySupportEnabled(): boolean {
+  return Boolean(process.env.PAWAPAY_API_TOKEN?.trim());
+}
+
+/** Client-side support reminder (localStorage). */
+export const SUPPORT_REMINDER = {
+  articlesBeforePrompt: 3,
+  snoozeDays: 14,
+  storageVersion: 1,
+} as const;

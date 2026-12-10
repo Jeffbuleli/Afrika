@@ -10,9 +10,8 @@
 | Ouganda | 10% (2) |
 | Autres | 5% (1) |
 
-Fichier de référence éditoriale : `content/homepage-curation.json` (liste souhaitée — **ne pilote pas** l’accueil tant que l’équipe n’a pas validé un branchement dans `page.tsx`).
-
-**Accueil actuel** : sélection via drapeaux `featured` dans le seed + logique historique dans `src/app/[locale]/page.tsx` (lead récent, rail Rwanda, `pickBalanced`). **Ne pas** régénérer l’accueil sans accord rédaction.
+Fichier édité par script : `content/homepage-curation.json`  
+Code : `src/lib/home-curation.ts`, `src/app/[locale]/page.tsx` (charge les slugs même hors top 48 récents).
 
 ## Régénérer (sans toucher à l’ingest en cours)
 

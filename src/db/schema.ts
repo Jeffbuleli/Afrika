@@ -134,6 +134,19 @@ export const adminAuthLogs = sqliteTable("admin_auth_logs", {
 });
 
 /** Public suggestions / editor contact - no personal staff info exposed. */
+/** Voluntary Mobile Money support (PawaPay deposit id = primary key). */
+export const supportMomoDeposits = sqliteTable("support_momo_deposits", {
+  depositId: text("deposit_id").primaryKey(),
+  phone: text("phone").notNull(),
+  provider: text("provider").notNull(),
+  currency: text("currency", { enum: ["USD", "CDF"] }).notNull(),
+  amount: text("amount").notNull(),
+  status: text("status").notNull().default("INITIATED"),
+  createdAt: text("created_at")
+    .notNull()
+    .default(sql`(datetime('now'))`),
+});
+
 export const contactMessages = sqliteTable("contact_messages", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   kind: text("kind", { enum: ["suggestion", "contact"] })

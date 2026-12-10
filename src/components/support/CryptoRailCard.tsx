@@ -10,19 +10,15 @@ const COPY = {
     copy: "Copier l'adresse",
     copied: "Copié",
     explorer: "Vérifier sur l'explorateur",
-    warnTrc20:
-      "Envoyez uniquement de l'USDT sur le réseau TRON (TRC-20). Tout autre réseau = perte des fonds.",
-    warnEvm:
-      "Vérifiez le réseau (BEP-20 ou Base) et l'actif (USDT ou USDC) avant d'envoyer.",
+    warnTrc20: "USDT sur TRON (TRC-20) uniquement.",
+    warnEvm: "Bon réseau et bon actif avant envoi.",
   },
   en: {
     copy: "Copy address",
     copied: "Copied",
     explorer: "View on explorer",
-    warnTrc20:
-      "Send USDT on TRON (TRC-20) only. Other networks will result in lost funds.",
-    warnEvm:
-      "Double-check network (BEP-20 or Base) and asset (USDT or USDC) before sending.",
+    warnTrc20: "USDT on TRON (TRC-20) only.",
+    warnEvm: "Match network and asset before sending.",
   },
 } as const;
 
