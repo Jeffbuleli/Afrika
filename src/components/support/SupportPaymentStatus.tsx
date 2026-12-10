@@ -64,7 +64,7 @@ export function SupportPaymentStatus({
     };
   }, [depositId]);
 
-  let message = t.wait;
+  let message: string = t.wait;
   if (gone) message = t.miss;
   else if (status === "COMPLETED") message = t.ok;
   else if (status === "FAILED") message = t.fail;
