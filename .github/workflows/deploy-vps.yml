@@ -38,6 +38,12 @@ jobs:
               echo "ERROR: $REPO missing - bootstrap clone first" >&2
               exit 1
             fi
+            cd "$REPO"
+            # Unblock checkout when the host has leftover untracked covers from old rsync/tests.
+            git fetch --prune origin
+            git clean -fd
+            git reset --hard "origin/main"
+            git checkout -B main "origin/main"
             if [[ ! -x "$REPO/ops/vps/deploy.sh" ]]; then
               chmod +x "$REPO/ops/vps/deploy.sh" || true
             fi
