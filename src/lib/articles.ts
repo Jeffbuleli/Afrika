@@ -1,4 +1,4 @@
-import { and, desc, eq, like, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, like, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   articleTranslations,
@@ -208,6 +208,54 @@ export async function countArticlesByCategory(categorySlug: string) {
       and(eq(articles.status, "published"), eq(categories.slug, categorySlug)),
     );
   return Number(rows[0]?.count || 0);
+}
+
+const publishedCardSelect = {
+  id: articles.id,
+  slug: articles.slug,
+  country: articles.country,
+  coverImageUrl: articles.coverImageUrl,
+  coverImageAltFr: articles.coverImageAltFr,
+  coverImageAltEn: articles.coverImageAltEn,
+  featured: articles.featured,
+  readingTimeMinutes: articles.readingTimeMinutes,
+  publishedAt: articles.publishedAt,
+  title: articleTranslations.title,
+  excerpt: articleTranslations.excerpt,
+  categorySlug: categories.slug,
+  categoryLabelFr: categories.labelFr,
+  categoryLabelEn: categories.labelEn,
+  authorName: authors.name,
+  authorSlug: authors.slug,
+};
+
+export async function getPublishedArticlesBySlugs(
+  locale: Locale,
+  slugs: string[],
+) {
+  const unique = [...new Set(slugs)].filter(Boolean);
+  if (unique.length === 0) return [];
+
+  const rows = await db
+    .select(publishedCardSelect)
+    .from(articles)
+    .innerJoin(
+      articleTranslations,
+      and(
+        eq(articleTranslations.articleId, articles.id),
+        eq(articleTranslations.locale, locale),
+      ),
+    )
+    .innerJoin(categories, eq(categories.id, articles.categoryId))
+    .innerJoin(authors, eq(authors.id, articles.authorId))
+    .where(
+      and(eq(articles.status, "published"), inArray(articles.slug, unique)),
+    );
+
+  const bySlug = new Map(rows.map((r) => [r.slug, r]));
+  return unique
+    .map((slug) => bySlug.get(slug))
+    .filter((r): r is (typeof rows)[number] => Boolean(r));
 }
 
 export async function getArticleBySlug(locale: Locale, slug: string) {
