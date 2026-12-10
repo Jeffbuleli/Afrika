@@ -110,8 +110,8 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="max-w-md space-y-4">
-      <p className="text-xs text-ink-soft">{t.hint}</p>
+    <form onSubmit={onSubmit} className="w-full max-w-lg space-y-4 lg:max-w-none">
+      <p className="text-xs leading-relaxed text-ink-soft sm:text-sm">{t.hint}</p>
       <label className="block text-sm">
         <span className="text-ink-soft">{t.phone}</span>
         <input
@@ -120,7 +120,7 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
           autoComplete="tel"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="mt-1 w-full border border-line bg-paper px-3 py-2.5 text-sm text-navy"
+          className="mt-1.5 w-full min-h-11 border border-line bg-paper px-3 py-2.5 text-base text-navy sm:text-sm"
           placeholder="243890000000"
         />
       </label>
@@ -135,7 +135,7 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
           onChange={(e) =>
             setPaymentMethod(e.target.value as MomoProviderId)
           }
-          className="mt-1 w-full border border-line bg-paper px-3 py-2.5 text-sm text-navy"
+          className="mt-1.5 w-full min-h-11 border border-line bg-paper px-3 py-2.5 text-base text-navy sm:text-sm"
         >
           {MOMO_OPTIONS.map((o) => (
             <option key={o.id} value={o.id}>
@@ -176,19 +176,24 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
             {t.cdf}
           </button>
         </div>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 grid grid-cols-3 gap-2">
           {amounts.map((a) => (
             <button
               key={a}
               type="button"
               onClick={() => setAmount(a)}
-              className={`min-w-[4rem] px-3 py-2 text-sm ${
+              className={`min-h-11 px-2 py-2 text-xs font-medium sm:text-sm ${
                 amount === a
                   ? "bg-accent-deep text-paper"
                   : "border border-line text-navy"
               }`}
             >
-              {currency === "USD" ? `$${a}` : `${a.toLocaleString()} FC`}
+              <span className="sm:hidden">
+                {currency === "USD" ? `$${a}` : `${a / 1000}k`}
+              </span>
+              <span className="hidden sm:inline">
+                {currency === "USD" ? `$${a}` : `${a.toLocaleString()} FC`}
+              </span>
             </button>
           ))}
         </div>
@@ -201,7 +206,7 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
       <button
         type="submit"
         disabled={busy}
-        className="bg-navy px-6 py-3 text-sm font-medium text-paper hover:bg-accent-deep disabled:opacity-60"
+        className="w-full min-h-12 bg-navy px-6 py-3 text-sm font-medium text-paper hover:bg-accent-deep disabled:opacity-60 sm:w-auto"
       >
         {busy ? t.busy : t.pay}
       </button>

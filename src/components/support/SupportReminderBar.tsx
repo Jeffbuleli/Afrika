@@ -52,35 +52,51 @@ export function SupportReminderBar({ locale }: { locale: Locale }) {
     return () => window.clearTimeout(id);
   }, [pathname]);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!visible) {
+      root.style.removeProperty("--support-reminder-inset");
+      return;
+    }
+    root.style.setProperty(
+      "--support-reminder-inset",
+      "calc(5.5rem + env(safe-area-inset-bottom, 0px))"
+    );
+    return () => {
+      root.style.removeProperty("--support-reminder-inset");
+    };
+  }, [visible]);
+
   if (!visible) return null;
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-navy/20 bg-paper px-4 py-3 shadow-[0_-8px_32px_rgba(26,43,72,0.12)] sm:px-6"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-navy/20 bg-paper/95 px-4 py-3 shadow-[0_-8px_32px_rgba(26,43,72,0.12)] backdrop-blur-sm sm:px-6 md:py-4"
+      style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       role="region"
       aria-label={t.kicker}
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="min-w-0 pr-0 md:pr-4">
           <p className="text-[10px] uppercase tracking-[0.14em] text-accent-deep">
             {t.kicker}
           </p>
-          <p className="text-sm text-ink">{t.text}</p>
+          <p className="text-sm leading-snug text-ink md:text-base">{t.text}</p>
         </div>
-        <div className="flex shrink-0 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0 sm:gap-2">
           <button
             type="button"
             onClick={() => {
               snoozeSupportPrompts(SUPPORT_REMINDER.snoozeDays);
               setVisible(false);
             }}
-            className="border border-line px-4 py-2 text-sm text-ink-soft"
+            className="min-h-11 border border-line px-3 py-2 text-sm text-ink-soft sm:px-4"
           >
             {t.later}
           </button>
           <Link
             href={`/${locale}/support`}
-            className="bg-navy px-4 py-2 text-sm font-medium text-paper"
+            className="inline-flex min-h-11 items-center justify-center bg-navy px-3 py-2 text-center text-sm font-medium text-paper sm:px-5"
           >
             {t.cta}
           </Link>

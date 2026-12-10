@@ -58,27 +58,27 @@ export function CryptoRailCard({
         <p className="mt-1 text-sm text-ink-soft">{rail.networkLabel}</p>
       </div>
 
-      <div className="flex flex-1 flex-col items-center px-4 py-6 sm:px-5">
-        <div className="relative rounded-sm border-4 border-navy bg-white p-3 shadow-[inset_0_0_0_1px_rgba(26,43,72,0.08)]">
+      <div className="flex flex-1 flex-col items-center px-4 py-5 sm:px-5 sm:py-6">
+        <div className="relative w-full max-w-[11rem] rounded-sm border-4 border-navy bg-white p-2 shadow-[inset_0_0_0_1px_rgba(26,43,72,0.08)] sm:max-w-[12.5rem] sm:p-3 lg:max-w-[13rem]">
           <Image
             src={rail.qrSrc}
             alt={`${rail.asset} ${rail.networkShort}`}
             width={200}
             height={200}
-            className="h-[200px] w-[200px] object-contain"
+            className="aspect-square h-auto w-full object-contain"
             unoptimized
           />
         </div>
 
-        <p className="mt-5 w-full break-all rounded-sm border border-line bg-paper-deep px-3 py-2.5 font-mono text-[0.7rem] leading-relaxed text-navy sm:text-xs">
+        <p className="mt-4 w-full break-all rounded-sm border border-line bg-paper-deep px-3 py-2.5 font-mono text-[0.65rem] leading-relaxed text-navy sm:mt-5 sm:text-xs">
           {rail.address}
         </p>
 
-        <div className="mt-4 flex w-full flex-col gap-2 sm:flex-row">
+        <div className="mt-4 flex w-full flex-col gap-2 md:flex-row">
           <button
             type="button"
             onClick={onCopy}
-            className="flex-1 bg-navy px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent-deep"
+            className="min-h-11 flex-1 bg-navy px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent-deep"
           >
             {copied ? t.copied : t.copy}
           </button>
@@ -86,7 +86,7 @@ export function CryptoRailCard({
             href={rail.explorerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 border border-navy/25 bg-paper px-4 py-2.5 text-center text-sm font-medium text-navy transition-colors hover:border-accent hover:text-accent-deep"
+            className="flex min-h-11 flex-1 items-center justify-center border border-navy/25 bg-paper px-4 py-2.5 text-center text-sm font-medium text-navy transition-colors hover:border-accent hover:text-accent-deep"
           >
             {t.explorer}
           </a>

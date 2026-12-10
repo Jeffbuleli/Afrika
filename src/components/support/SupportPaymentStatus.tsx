@@ -70,8 +70,8 @@ export function SupportPaymentStatus({
   else if (status === "FAILED") message = t.fail;
 
   return (
-    <div className="max-w-md py-16">
-      <p className="text-lg font-medium text-navy">{message}</p>
+    <div className="mx-auto max-w-md px-4 py-12 text-center sm:py-16 sm:text-left">
+      <p className="text-base font-medium text-navy sm:text-lg">{message}</p>
       <Link
         href={`/${locale}/support`}
         className="mt-6 inline-block text-sm font-medium text-accent-deep hover:underline"

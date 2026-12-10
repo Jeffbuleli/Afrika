@@ -23,7 +23,11 @@ export default async function LocaleLayout({
     <>
       <VisitBeacon locale={locale} />
       <SiteHeader locale={locale} categories={categories} />
-      <main key={locale} className="flex-1" lang={locale}>
+      <main
+        key={locale}
+        className="flex-1 pb-[var(--support-reminder-inset,0px)]"
+        lang={locale}
+      >
         {children}
       </main>
       <SiteFooter locale={locale} />

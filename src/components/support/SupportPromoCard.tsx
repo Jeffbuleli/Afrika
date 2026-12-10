@@ -46,9 +46,9 @@ export function SupportPromoCard({
   return (
     <aside
       aria-label={t.kicker}
-      className="mx-auto my-8 w-full max-w-3xl border border-navy/15 bg-paper-deep shadow-[0_1px_0_rgba(26,43,72,0.06)]"
+      className="mx-auto my-6 w-full max-w-3xl border border-navy/15 bg-paper-deep px-4 py-5 shadow-[0_1px_0_rgba(26,43,72,0.06)] sm:my-8 sm:px-6 sm:py-6 md:flex md:items-center md:justify-between md:gap-6 lg:px-8"
     >
-      <div className="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6">
+      <div className="flex min-w-0 flex-1 flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
         <div className="min-w-0 flex-1">
           <p className="text-[10px] uppercase tracking-[0.16em] text-ink-soft">
             {t.kicker}
@@ -60,10 +60,10 @@ export function SupportPromoCard({
             {t.body}
           </p>
         </div>
-        <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+        <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto md:items-end">
           <Link
             href={`/${locale}/support`}
-            className="inline-block bg-navy px-5 py-2.5 text-center text-sm font-medium text-paper transition-colors hover:bg-accent-deep"
+            className="inline-flex min-h-11 w-full items-center justify-center bg-navy px-5 py-2.5 text-center text-sm font-medium text-paper transition-colors hover:bg-accent-deep sm:w-auto"
           >
             {t.cta}
           </Link>
