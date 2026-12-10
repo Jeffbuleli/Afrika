@@ -37,9 +37,54 @@ export function detectMomoProvider(
   return null;
 }
 
+function toMethodKey(provider: string): MomoProviderId | "africell" | string {
+  const u = provider.trim().toUpperCase();
+  if (u === "AIRTEL" || u.includes("AIRTEL")) return "airtel";
+  if (u === "ORANGE" || u.includes("ORANGE")) return "orange";
+  if (u.includes("MPESA") || u.includes("VODACOM")) return "mpesa";
+  if (u.includes("AFRICELL") || u.includes("AFRIMONEY")) return "africell";
+  const low = provider.trim().toLowerCase();
+  if (low === "airtel" || low === "orange" || low === "mpesa") return low;
+  return low;
+}
+
+/**
+ * PawaPay rejects when provider id ≠ phone network — prefer MSISDN detection.
+ */
+export function resolveMomoProvider(
+  phone: string,
+  selectedProvider: string,
+): {
+  method: MomoProviderId | "africell";
+  detected: MomoProviderId | "africell" | null;
+  matched: boolean;
+} {
+  const detected = detectMomoProvider(phone);
+  const selected = toMethodKey(selectedProvider);
+  if (detected === "africell") {
+    return { method: "africell", detected, matched: false };
+  }
+  if (detected === "orange" || detected === "mpesa" || detected === "airtel") {
+    const sel =
+      selected === "orange" || selected === "mpesa" || selected === "airtel"
+        ? selected
+        : detected;
+    return { method: detected, detected, matched: sel === detected };
+  }
+  if (selected === "orange" || selected === "mpesa" || selected === "airtel") {
+    return { method: selected, detected: null, matched: true };
+  }
+  return { method: "orange", detected: null, matched: true };
+}
+
 export function toPawapayProviderId(provider: string): string {
-  const u = provider.trim().toLowerCase();
-  const hit = MOMO_OPTIONS.find((o) => o.id === u || o.pawapay === provider.toUpperCase());
+  const m = toMethodKey(provider);
+  if (m === "airtel") return "AIRTEL_COD";
+  if (m === "orange") return "ORANGE_COD";
+  if (m === "mpesa") return "VODACOM_MPESA_COD";
+  const hit = MOMO_OPTIONS.find(
+    (o) => o.id === m || o.pawapay === provider.toUpperCase(),
+  );
   if (hit) return hit.pawapay;
   const upper = provider.trim().toUpperCase();
   if (upper.includes("AIRTEL")) return "AIRTEL_COD";

@@ -4,13 +4,14 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { supportMomoDeposits } from "@/db/schema";
 import {
-  detectMomoProvider,
+  resolveMomoProvider,
   type MomoProviderId,
 } from "@/lib/pawapay/momo-providers";
 import {
   isPawapayConfigured,
   mapPawapayStatus,
   pawapayDeposit,
+  pawapayFailureMessage,
 } from "@/lib/pawapay/client";
 import { isValidCodMsisdn, normalizeCodPhone } from "@/lib/pawapay/phone";
 import { momoAmountPresets } from "@/lib/support-config";
@@ -21,18 +22,6 @@ type Body = {
   amount?: number;
   currency?: "USD" | "CDF";
 };
-
-function parseMethod(
-  phone: string,
-  explicit?: string,
-): MomoProviderId | null {
-  if (explicit === "orange" || explicit === "mpesa" || explicit === "airtel") {
-    return explicit;
-  }
-  const d = detectMomoProvider(phone);
-  if (d === "africell" || d === null) return null;
-  return d;
-}
 
 export async function POST(req: Request) {
   if (!isPawapayConfigured()) {
@@ -54,8 +43,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "invalid_phone" }, { status: 400 });
   }
 
-  const detected = detectMomoProvider(phone);
-  if (detected === "africell") {
+  const network = resolveMomoProvider(phone, body.paymentMethod || "orange");
+  if (network.method === "africell") {
     return NextResponse.json(
       {
         error: "africell_unsupported",
@@ -66,10 +55,18 @@ export async function POST(req: Request) {
     );
   }
 
-  const method = parseMethod(phone, body.paymentMethod);
-  if (!method) {
-    return NextResponse.json({ error: "invalid_operator" }, { status: 400 });
+  if (network.detected && !network.matched) {
+    return NextResponse.json(
+      {
+        error: "operator_mismatch",
+        message:
+          "Le numéro ne correspond pas à l'opérateur choisi. Sélectionnez le réseau affiché pour ce 243…",
+      },
+      { status: 400 },
+    );
   }
+
+  const method = network.method as MomoProviderId;
 
   const currency = body.currency === "CDF" ? "CDF" : "USD";
   const amount = Number(body.amount);
@@ -89,34 +86,57 @@ export async function POST(req: Request) {
     status: "INITIATED",
   });
 
-  const r = await pawapayDeposit({
-    depositId,
-    amount,
-    currency,
-    phoneNumber: phone,
-    provider: method,
-    customerMessage: "Africa Insight",
-  });
+  try {
+    const r = await pawapayDeposit({
+      depositId,
+      amount,
+      currency,
+      phoneNumber: phone,
+      provider: method,
+      customerMessage: "Africa Insight",
+    });
 
-  if (!r.accepted) {
-    const msg =
-      r.response.failureReason?.failureMessage ??
-      r.response.failureReason?.failureCode ??
-      "payment_rejected";
+    if (!r.accepted) {
+      const msg =
+        pawapayFailureMessage(r.response) ??
+        r.response.status ??
+        "payment_rejected";
+      console.error("[support-momo] init rejected", depositId, msg);
+      await db
+        .update(supportMomoDeposits)
+        .set({ status: "FAILED" })
+        .where(eq(supportMomoDeposits.depositId, depositId));
+      return NextResponse.json(
+        { error: "payment_rejected", message: msg },
+        { status: 402 },
+      );
+    }
+
+    await db
+      .update(supportMomoDeposits)
+      .set({ status: mapPawapayStatus(r.response.status) })
+      .where(eq(supportMomoDeposits.depositId, depositId));
+
+    return NextResponse.json({ depositId });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "pawapay_error";
+    console.error("[support-momo] init error", depositId, msg);
     await db
       .update(supportMomoDeposits)
       .set({ status: "FAILED" })
       .where(eq(supportMomoDeposits.depositId, depositId));
+    if (msg === "pawapay_not_configured") {
+      return NextResponse.json({ error: "payment_unconfigured" }, { status: 503 });
+    }
     return NextResponse.json(
-      { error: "payment_rejected", message: msg },
-      { status: 402 },
+      {
+        error: "payment_rejected",
+        message:
+          msg.startsWith("pawapay_http_") || msg.startsWith("pawapay_invalid_json")
+            ? "Service paiement indisponible — réessayez plus tard."
+            : msg,
+      },
+      { status: 502 },
     );
   }
-
-  await db
-    .update(supportMomoDeposits)
-    .set({ status: mapPawapayStatus(r.response.status) })
-    .where(eq(supportMomoDeposits.depositId, depositId));
-
-  return NextResponse.json({ depositId });
 }

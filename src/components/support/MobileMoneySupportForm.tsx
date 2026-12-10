@@ -26,6 +26,8 @@ const COPY = {
     errPhone: "Numéro 243 requis (ex. 24389…).",
     errAfricell: "Orange, M-Pesa ou Airtel uniquement.",
     errPay: "Paiement refusé. Réessayez.",
+    errMismatch:
+      "Le numéro ne correspond pas à l'opérateur choisi — vérifiez Orange / M-Pesa / Airtel.",
     errNet: "Réseau indisponible.",
     hint: "Validez le dépôt sur votre téléphone (USSD).",
   },
@@ -40,6 +42,8 @@ const COPY = {
     errPhone: "Use a 243 number (e.g. 24389…).",
     errAfricell: "Orange, M-Pesa or Airtel only.",
     errPay: "Payment declined. Try again.",
+    errMismatch:
+      "Phone number does not match the selected operator — check Orange / M-Pesa / Airtel.",
     errNet: "Network error.",
     hint: "Confirm the deposit on your phone (USSD).",
   },
@@ -94,9 +98,12 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
       const json = (await res.json().catch(() => ({}))) as {
         depositId?: string;
         message?: string;
+        error?: string;
       };
       if (!res.ok || !json.depositId) {
-        setErr(json.message || t.errPay);
+        if (json.error === "operator_mismatch") setErr(t.errMismatch);
+        else if (json.error === "africell_unsupported") setErr(t.errAfricell);
+        else setErr(json.message || t.errPay);
         return;
       }
       router.push(

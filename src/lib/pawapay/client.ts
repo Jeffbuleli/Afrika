@@ -63,7 +63,32 @@ export function unwrapDepositStatus(
   const top = String(remote.status ?? "").toUpperCase();
   if (top === "NOT_FOUND") return null;
   if (top === "FOUND" && remote.data) return remote.data;
+  if (
+    top === "COMPLETED" ||
+    top === "FAILED" ||
+    top === "REJECTED" ||
+    top === "ACCEPTED" ||
+    top === "SUBMITTED" ||
+    top === "ENQUEUED" ||
+    top === "PROCESSING" ||
+    top === "DUPLICATE_IGNORED" ||
+    remote.depositId
+  ) {
+    return remote;
+  }
+  if (remote.data) return remote.data;
   return remote;
+}
+
+export function pawapayFailureMessage(
+  payload: PawapayInitResponse | PawapayStatusResponse | null | undefined,
+): string | null {
+  if (!payload?.failureReason) return null;
+  return (
+    payload.failureReason.failureMessage?.trim() ||
+    payload.failureReason.failureCode?.trim() ||
+    null
+  );
 }
 
 async function pawapayFetch<T>(
