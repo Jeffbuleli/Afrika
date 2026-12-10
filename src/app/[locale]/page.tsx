@@ -160,12 +160,23 @@ export default async function HomePage({
       ? curatedRail.filter((a) => a.slug !== lead.slug)
       : ranked.filter((a) => a.slug !== lead.slug);
 
-  const side = pickWeighted(poolAfterLead, 4, usedSlugs);
-  const trio = pickWeighted(
-    poolAfterLead.filter((a) => !usedSlugs.has(a.slug)),
-    3,
-    usedSlugs,
-  );
+  const curatedAfterLead = curatedRail.filter((a) => a.slug !== lead.slug);
+  const side =
+    curationSlugs.length > 0 && curatedAfterLead.length >= 4
+      ? curatedAfterLead.slice(0, 4)
+      : pickWeighted(poolAfterLead, 4, usedSlugs);
+  for (const a of side) usedSlugs.add(a.slug);
+
+  const curatedAfterSide = curatedAfterLead.filter((a) => !usedSlugs.has(a.slug));
+  const trio =
+    curationSlugs.length > 0 && curatedAfterSide.length >= 3
+      ? curatedAfterSide.slice(0, 3)
+      : pickWeighted(
+          poolAfterLead.filter((a) => !usedSlugs.has(a.slug)),
+          3,
+          usedSlugs,
+        );
+  for (const a of trio) usedSlugs.add(a.slug);
 
   const tickerPool =
     curatedRail.length > 0

@@ -1,5 +1,5 @@
 {
-  "hero": "machumbi-hill-sees-four-clashes-in-one-week",
+  "hero": "western-border-logistics-stay-congested-as-south-kivu-displacement-conti-90ac41",
   "mix": {
     "DRC": 8,
     "RWANDA": 6,
@@ -10,15 +10,56 @@
   "ordered": [
     {
       "slot": 1,
-      "slug": "machumbi-hill-sees-four-clashes-in-one-week",
-      "country": "DRC",
-      "category": "securite",
-      "title_en": "Machumbi Hill Sees Four Clashes In One Week",
-      "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
-      "imageScore": 23.0
+      "slug": "western-border-logistics-stay-congested-as-south-kivu-displacement-conti-90ac41",
+      "country": "RWANDA",
+      "category": "economie",
+      "title_en": "Western Border Logistics Stay Congested As South Kivu Displacement Continues",
+      "image": "/covers/Bukavu__DR_congo__2020.jpg",
+      "imageScore": 30.0
     },
     {
       "slot": 2,
+      "slug": "south-kivu-displacement-keeps-western-host-communities-under-shelter-pre-846932",
+      "country": "RWANDA",
+      "category": "societe",
+      "title_en": "South Kivu Displacement Keeps Western Host Communities Under Shelter Pressure",
+      "image": "/covers/Bukavu__DR_congo__2021.jpg",
+      "imageScore": 30.0
+    },
+    {
+      "slot": 3,
+      "slug": "eacop-nears-completion-as-oil-developers-emphasize-environmental-restora-325f81",
+      "country": "UGANDA",
+      "category": "economie",
+      "title_en": "EACOP Nears Completion As Oil Developers Emphasize Environmental Restoration",
+      "image": "/covers/1280px-Lake_Victoria-_Kampala-Uganda_1.jpg"
+    },
+    {
+      "slot": 4,
+      "slug": "high-costs-and-information-gaps-slow-solar-uptake-among-farmers",
+      "country": "UGANDA",
+      "category": "economie",
+      "title_en": "High Costs And Information Gaps Slow Solar Uptake Among Farmers",
+      "image": "/covers/1280px-Lake_Victoria-_Kampala-Uganda_2.jpg"
+    },
+    {
+      "slot": 5,
+      "slug": "pfizer-accord-promises-access-to-one-hundred-forty-four-cancer-medicines",
+      "country": "UGANDA",
+      "category": "societe",
+      "title_en": "Pfizer Accord Promises Access To One Hundred Forty-Four Cancer Medicines",
+      "image": "/covers/IAEA_Uganda_Bilateral_Meeting__Vienna__September_2024__01.jpg"
+    },
+    {
+      "slot": 6,
+      "slug": "opposition-demands-answers-as-ebola-stigma-persists-despite-who-clearanc-553440",
+      "country": "UGANDA",
+      "category": "securite",
+      "title_en": "Opposition Demands Answers As Ebola Stigma Persists Despite WHO Clearance",
+      "image": "/covers/Hills_in_Bundibugyo_district_in_western_Uganda_01.jpg"
+    },
+    {
+      "slot": 7,
       "slug": "rwanda-raises-policy-rate-to-8-75-percent-as-inflation-stays-elevated",
       "country": "RWANDA",
       "category": "economie",
@@ -27,7 +68,7 @@
       "imageScore": 32.0
     },
     {
-      "slot": 3,
+      "slot": 8,
       "slug": "sudan-forms-crisis-cell-as-pound-hits-record-low",
       "country": "SUDAN",
       "category": "economie",
@@ -36,16 +77,7 @@
       "imageScore": 32.0
     },
     {
-      "slot": 4,
-      "slug": "eacop-nears-completion-as-oil-developers-emphasize-environmental-restora-325f81",
-      "country": "UGANDA",
-      "category": "economie",
-      "title_en": "EACOP Nears Completion As Oil Developers Emphasize Environmental Restoration",
-      "image": "/covers/1280px-Lake_Victoria-_Kampala-Uganda_1.jpg",
-      "imageScore": 23.0
-    },
-    {
-      "slot": 5,
+      "slot": 9,
       "slug": "mali-malian-armed-forces-conduct-multiple-airstrikes-in-s-gou-and-mopt",
       "country": "MALI",
       "category": "securite",
@@ -54,7 +86,7 @@
       "imageScore": 24.0
     },
     {
-      "slot": 6,
+      "slot": 10,
       "slug": "kautu-repels-an-frn-night-attack-at-the-masisi-walikale-gate",
       "country": "DRC",
       "category": "securite",
@@ -63,7 +95,7 @@
       "imageScore": 23.0
     },
     {
-      "slot": 7,
+      "slot": 11,
       "slug": "outgoing-rwanda-envoy-to-poland-credited-with-deepening-bilateral-ties",
       "country": "RWANDA",
       "category": "politique",
@@ -72,7 +104,7 @@
       "imageScore": 32.0
     },
     {
-      "slot": 8,
+      "slot": 12,
       "slug": "chad-blocks-desert-routes-used-by-sudanese-armed-groups",
       "country": "SUDAN",
       "category": "securite",
@@ -81,16 +113,7 @@
       "imageScore": 32.0
     },
     {
-      "slot": 9,
-      "slug": "high-costs-and-information-gaps-slow-solar-uptake-among-farmers",
-      "country": "UGANDA",
-      "category": "economie",
-      "title_en": "High Costs And Information Gaps Slow Solar Uptake Among Farmers",
-      "image": "/covers/1280px-Lake_Victoria-_Kampala-Uganda_2.jpg",
-      "imageScore": 23.0
-    },
-    {
-      "slot": 10,
+      "slot": 13,
       "slug": "vukuka-losse-death-roll-reaches-eleven-after-late-finds",
       "country": "DRC",
       "category": "securite",
@@ -99,7 +122,7 @@
       "imageScore": 23.0
     },
     {
-      "slot": 11,
+      "slot": 14,
       "slug": "ghanaian-vice-president-engages-diaspora-community-in-kigali",
       "country": "RWANDA",
       "category": "politique",
@@ -108,7 +131,7 @@
       "imageScore": 26.0
     },
     {
-      "slot": 12,
+      "slot": 15,
       "slug": "central-bank-launches-platform-to-track-foreign-capital-flows",
       "country": "SUDAN",
       "category": "economie",
@@ -117,7 +140,7 @@
       "imageScore": 32.0
     },
     {
-      "slot": 13,
+      "slot": 16,
       "slug": "minaku-leaves-detention-under-controlled-judicial-liberty",
       "country": "DRC",
       "category": "justice",
@@ -126,7 +149,7 @@
       "imageScore": 23.0
     },
     {
-      "slot": 14,
+      "slot": 17,
       "slug": "kagame-says-fdlr-threat-keeps-rwanda-engaged-in-eastern-congo-crisis",
       "country": "RWANDA",
       "category": "politique",
@@ -135,7 +158,7 @@
       "imageScore": 26.0
     },
     {
-      "slot": 15,
+      "slot": 18,
       "slug": "kindu-nurses-strike-cuts-the-hospital-to-about-twenty-patients",
       "country": "DRC",
       "category": "societe",
@@ -144,7 +167,7 @@
       "imageScore": 23.0
     },
     {
-      "slot": 16,
+      "slot": 19,
       "slug": "ghanaian-vice-president-arrives-in-kigali-for-africa-governance-forum",
       "country": "RWANDA",
       "category": "politique",
@@ -153,38 +176,11 @@
       "imageScore": 26.0
     },
     {
-      "slot": 17,
+      "slot": 20,
       "slug": "wazalendo-offensive-on-burubi-hills-paralyzes-kashebere",
       "country": "DRC",
       "category": "securite",
       "title_en": "Wazalendo Offensive On Burubi Hills Paralyzes Kashebere",
-      "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
-      "imageScore": 23.0
-    },
-    {
-      "slot": 18,
-      "slug": "rwanda-backs-electric-motorcycles-with-rwf4-5-billion-financing-deal",
-      "country": "RWANDA",
-      "category": "economie",
-      "title_en": "Rwanda Backs Electric Motorcycles With Rwf4.5 Billion Financing Deal",
-      "image": "/covers/1280px-Paul_Kagame_MSC_2017.jpg",
-      "imageScore": 26.0
-    },
-    {
-      "slot": 19,
-      "slug": "frn-shelling-from-kibati-and-kashebere-kills-child-at-kangati",
-      "country": "DRC",
-      "category": "securite",
-      "title_en": "FRN Shelling From Kibati And Kashebere Kills Child At Kangati",
-      "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
-      "imageScore": 23.0
-    },
-    {
-      "slot": 20,
-      "slug": "corap-demands-publication-of-perenco-environmental-audit-at-muanda",
-      "country": "DRC",
-      "category": "economie",
-      "title_en": "CORAP Demands Publication Of Perenco Environmental Audit At Muanda",
       "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
       "imageScore": 23.0
     }
