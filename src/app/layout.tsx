@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import { AdSenseScript } from "@/components/AdSense";
 import { JsonLd, organizationJsonLd } from "@/components/JsonLd";
 import {
   SITE_NAME,
@@ -126,6 +127,9 @@ export default async function RootLayout({
   const lang = localeHeader === "en" ? "en" : "fr";
   return (
     <html lang={lang} className={`${poppins.variable} h-full`}>
+      <head>
+        <AdSenseScript />
+      </head>
       <body className="min-h-full flex flex-col antialiased font-sans bg-paper text-ink">
         <JsonLd data={organizationJsonLd()} />
         {children}

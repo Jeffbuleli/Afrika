@@ -38,6 +38,13 @@ Modifie-les dans `.env` (`ADMIN_EMAIL`, `ADMIN_PASSWORD`, `AUTH_SECRET`) puis re
 - Pays : DRC, Mali, Djibouti, Rwanda, Sudan, Uganda
 - Rubriques : Politique, Sécurité, Économie, Société, Justice, Culture, Afrique, Opinion
 
+### Rédaction SHINTA (guide client)
+
+Avant chaque rapport pays (1–15 / 16–31), suivre le canevas investisseur + polish OpenAI obligatoire :
+
+- **Guide :** [`docs/shinta-report-guide.md`](docs/shinta-report-guide.md)
+- **Prompt système OpenAI :** [`docs/shinta-openai-system-prompt.txt`](docs/shinta-openai-system-prompt.txt)
+
 ## Production (VPS)
 
 VPS dédié **153.75.235.176**, domaine **www.africa-insight.org**, port local `3002`.
@@ -67,6 +74,8 @@ SEO : `https://www.africa-insight.org/sitemap.xml` + Search Console.
 | `ops/vps` | Docker, nginx, deploy |
 | `content/seed-all.json` | Seed bilingue |
 | `scripts/seed.ts` | Charge le seed |
+| `docs/shinta-report-guide.md` | Canevas rapports SHINTA (client / investisseurs) |
+| `docs/shinta-openai-system-prompt.txt` | Prompt style journalistique OpenAI |
 
 ## Scripts
 

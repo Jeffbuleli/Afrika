@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { AdPlacement } from "@/components/AdSense";
 import { ArticleList } from "@/components/ArticleList";
 import { CoverPhoto } from "@/components/CoverPhoto";
 import { LocaleFlag } from "@/components/LocaleFlag";
@@ -181,6 +182,7 @@ export default async function ArticlePage({ params }: Props) {
             className={`prose-article mt-8 text-left${pilotDrc ? " prose-article--goodhope-pilot" : ""}`}
             dangerouslySetInnerHTML={{ __html: bodyHtml }}
           />
+          <AdPlacement locale={locale} slotName="ADSENSE_SLOT_ARTICLE" />
         </div>
 
         {related.length > 0 ? (

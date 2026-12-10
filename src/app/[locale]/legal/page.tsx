@@ -89,6 +89,16 @@ export default async function LegalPage({ params }: Props) {
           </section>
 
           <section>
+            <h2 className="text-lg font-semibold text-navy">Publicité</h2>
+            <p className="mt-3 text-ink-soft">
+              Le site peut afficher des annonces Google AdSense. Google et ses
+              partenaires peuvent déposer des cookies pour mesurer et personnaliser
+              ces annonces. Vous pouvez gérer les annonces personnalisées dans
+              les paramètres Google Ads.
+            </p>
+          </section>
+
+          <section>
             <h2 className="text-lg font-semibold text-navy">Responsabilité</h2>
             <p className="mt-3 text-ink-soft">
               Les analyses reflètent l&apos;état des informations disponibles au
@@ -152,6 +162,15 @@ export default async function LegalPage({ params }: Props) {
             </p>
             <p className="mt-2 text-ink-soft">
               They are not sold. For deletion requests, email info@africa-insight.org.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-semibold text-navy">Advertising</h2>
+            <p className="mt-3 text-ink-soft">
+              The site may show Google AdSense ads. Google and its partners may
+              use cookies to measure and personalise those ads. You can control
+              personalised ads in Google Ads settings.
             </p>
           </section>
 

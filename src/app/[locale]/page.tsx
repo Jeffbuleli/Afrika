@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { AdPlacement } from "@/components/AdSense";
 import { CategorySections } from "@/components/CategorySections";
 import { ContactSuggestions } from "@/components/ContactSuggestions";
 import { NewsTicker } from "@/components/NewsTicker";
@@ -8,7 +9,6 @@ import { TopStoriesGrid } from "@/components/TopStoriesGrid";
 import {
   getArticlesByCategory,
   getCategories,
-  getFeaturedArticle,
   getFeaturedArticles,
   getPublishedArticles,
 } from "@/lib/articles";
@@ -32,11 +32,12 @@ const HOME_PRIORITY = new Set<string>(COUNTRY_PRIORITY);
 /** Cap home payload - was loading ALL published articles (~3k) into HTML. */
 const TOP_FEED = 48;
 const PER_CATEGORY = 10;
-const HERO_SLUG = "drc-cobalt-copper-operational-copperbelt-oct-2026";
 
 type Props = {
   params: Promise<{ locale: string }>;
 };
+
+export const dynamic = "force-dynamic";
 
 type HomeArticle = Awaited<ReturnType<typeof getPublishedArticles>>[number];
 
@@ -92,14 +93,14 @@ function pickBalanced(
   }
   for (const list of buckets.values()) {
     list.sort((a, b) => {
+      const byDate = (b.publishedAt || "").localeCompare(a.publishedAt || "");
+      if (byDate !== 0) return byDate;
       if (preferFeatured) {
         const fa = a.featured ? 0 : 1;
         const fb = b.featured ? 0 : 1;
         if (fa !== fb) return fa - fb;
       }
-      const sc = countryScore(a.country) - countryScore(b.country);
-      if (sc !== 0) return sc;
-      return (b.publishedAt || "").localeCompare(a.publishedAt || "");
+      return countryScore(a.country) - countryScore(b.country);
     });
   }
 
@@ -141,8 +142,7 @@ export default async function HomePage({
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
 
-  const [featured, featuredList, articles, categories] = await Promise.all([
-    getFeaturedArticle(locale),
+  const [featuredList, articles, categories] = await Promise.all([
     getFeaturedArticles(locale, 20),
     getPublishedArticles(locale, TOP_FEED),
     getCategories(),
@@ -163,22 +163,15 @@ export default async function HomePage({
   const feed = [...bySlug.values()];
 
   const ranked = [...feed].sort((a, b) => {
+    const byDate = (b.publishedAt || "").localeCompare(a.publishedAt || "");
+    if (byDate !== 0) return byDate;
     const fa = a.featured ? 0 : 1;
     const fb = b.featured ? 0 : 1;
     if (fa !== fb) return fa - fb;
-    const sc = countryScore(a.country) - countryScore(b.country);
-    if (sc !== 0) return sc;
-    return (b.publishedAt || "").localeCompare(a.publishedAt || "");
+    return countryScore(a.country) - countryScore(b.country);
   });
 
-  const heroLock = ranked.find((a) => a.slug === HERO_SLUG);
-  const lead =
-    heroLock ||
-    (featured && HOME_PRIORITY.has((featured.country || "").toUpperCase())
-      ? featured
-      : null) ||
-    ranked.find((a) => a.featured) ||
-    ranked[0];
+  const lead = ranked[0];
 
   if (!lead) {
     return (
@@ -190,12 +183,9 @@ export default async function HomePage({
 
   const rest = ranked.filter((a) => a.slug !== lead.slug);
   // Slot 2: strongest Rwanda if available, else balanced pick
-  const rwandaSecond =
-    rest.find(
-      (a) =>
-        (a.country || "").toUpperCase() === "RWANDA" &&
-        (a.featured || (a.publishedAt || "").startsWith("2026-08")),
-    ) || rest.find((a) => (a.country || "").toUpperCase() === "RWANDA");
+  const rwandaSecond = rest.find(
+    (a) => (a.country || "").toUpperCase() === "RWANDA",
+  );
 
   const sidePool = rest.filter((a) => a.slug !== rwandaSecond?.slug);
   const sideRest = pickBalanced(sidePool, 3, true);
@@ -237,6 +227,7 @@ export default async function HomePage({
     <>
       <NewsTicker items={tickerItems} locale={locale} />
       <TopStoriesGrid lead={lead} side={side} locale={locale} />
+      <AdPlacement locale={locale} slotName="ADSENSE_SLOT_HOME" />
       <SecondaryTrio articles={trio} locale={locale} />
       <CategorySections
         categories={categories}
