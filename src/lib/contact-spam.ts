@@ -77,7 +77,25 @@ function pitchScore(message: string): number {
   return 0;
 }
 
+const DISPOSABLE_EMAIL_DOMAINS = new Set([
+  "lemail.my.id",
+  "example.invalid",
+  "mailinator.com",
+  "guerrillamail.com",
+]);
+
+const SUSPICIOUS_LINK_HOST =
+  /(?:drshare|dropshare|grabify|iplogger|tinyurl\.com\/[a-z0-9]{5,})/i;
+
+function disposableEmailScore(email: string | null): number {
+  if (!email) return 0;
+  const domain = email.toLowerCase().split("@")[1];
+  if (domain && DISPOSABLE_EMAIL_DOMAINS.has(domain)) return 5;
+  return 0;
+}
+
 function linkScore(message: string): number {
+  if (SUSPICIOUS_LINK_HOST.test(message)) return 5;
   const urls = message.match(/https?:\/\/|www\./gi) || [];
   if (urls.length >= 3) return 3;
   if (urls.length >= 1) return 1;
@@ -101,6 +119,12 @@ export function assessContactSpam(input: {
 }): SpamAssessment {
   const reasons: string[] = [];
   let score = 0;
+
+  const disposable = disposableEmailScore(input.email);
+  if (disposable) {
+    score += disposable;
+    reasons.push(`disposable_email:+${disposable}`);
+  }
 
   const emailScore = dottedFreemailScore(input.email);
   if (emailScore) {

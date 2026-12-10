@@ -14,7 +14,9 @@ const byEmail = new Map<string, FailBucket>();
 const WINDOW_MS = 15 * 60 * 1000;
 const IP_LOCK_AFTER = 5;
 const EMAIL_LOCK_AFTER = 8;
-const LOCK_MS = 30 * 60 * 1000;
+/** Scripted probes (SQLi, honeypot, bad domain) count extra toward IP lockout. */
+const PROBE_IP_STRIKES = 3;
+const LOCK_MS = 45 * 60 * 1000;
 
 function touch(map: Map<string, FailBucket>, key: string): FailBucket {
   const now = Date.now();
@@ -50,21 +52,42 @@ export function loginFailureDelayMs(ip: string): number {
 }
 
 export function recordLoginFailure(ip: string, email: string): void {
+  recordLoginFailureWeighted(ip, email, 1);
+}
+
+/** Heavier penalty for obvious automated probes. */
+export function recordLoginProbe(ip: string, email: string): void {
+  recordLoginFailureWeighted(ip, email, PROBE_IP_STRIKES);
+}
+
+function recordLoginFailureWeighted(
+  ip: string,
+  email: string,
+  weight: number,
+): void {
   const now = Date.now();
   const ipB = touch(byIp, ip);
-  ipB.count += 1;
+  ipB.count += weight;
   if (ipB.count >= IP_LOCK_AFTER) {
     ipB.lockedUntil = now + LOCK_MS;
   }
 
   const key = email.toLowerCase().trim();
-  if (key) {
+  if (key && isPlausibleEmailKey(key)) {
     const emB = touch(byEmail, key);
-    emB.count += 1;
+    emB.count += weight;
     if (emB.count >= EMAIL_LOCK_AFTER) {
       emB.lockedUntil = now + LOCK_MS;
     }
   }
+}
+
+function isPlausibleEmailKey(key: string): boolean {
+  return (
+    key.length <= 254 &&
+    !key.includes("[object") &&
+    !/'|"|;/.test(key)
+  );
 }
 
 export function clearLoginFailures(ip: string, email: string): void {

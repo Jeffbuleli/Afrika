@@ -49,6 +49,7 @@ export default function AdminLoginPage() {
         email: form.get("email"),
         password: form.get("password"),
         csrfToken,
+        _hp: form.get("_hp"),
       }),
     });
     const data = await res.json().catch(() => ({}));
@@ -81,6 +82,21 @@ export default function AdminLoginPage() {
       </p>
       <form onSubmit={onSubmit} className="mt-8 space-y-4" autoComplete="off">
         <input type="hidden" name="csrfToken" value={csrfToken} readOnly />
+        <div
+          className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+          aria-hidden
+        >
+          <label>
+            Ne pas remplir
+            <input
+              name="_hp"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              defaultValue=""
+            />
+          </label>
+        </div>
         <label className="block">
           <span className="text-xs uppercase tracking-[0.14em] text-ink-soft">
             Email
