@@ -29,7 +29,9 @@ if [[ -n "$REF" ]]; then
   git checkout --detach "$REF"
 else
   echo "==> Reset $BRANCH to origin/$BRANCH"
-  git checkout -B "$BRANCH" "origin/$BRANCH"
+  # Drop partial laptop/rsync artifacts so checkout never aborts mid-deploy.
+  git clean -fd
+  git checkout -f -B "$BRANCH" "origin/$BRANCH"
 fi
 
 echo "==> HEAD $(git rev-parse --short HEAD) - $(git log -1 --oneline)"
