@@ -9,6 +9,10 @@ import {
   type MomoProviderId,
 } from "@/lib/pawapay/momo-providers";
 import { isValidCodMsisdn, normalizeCodPhone } from "@/lib/pawapay/phone";
+import {
+  defaultMomoAmount,
+  momoAmountPresets,
+} from "@/lib/support-config";
 
 const COPY = {
   fr: {
@@ -41,9 +45,6 @@ const COPY = {
   },
 } as const;
 
-const USD_AMOUNTS = [5, 10, 20];
-const CDF_AMOUNTS = [5000, 10000, 25000];
-
 export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
   const t = COPY[locale];
   const router = useRouter();
@@ -59,7 +60,7 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
     return n ? detectMomoProvider(n) : null;
   }, [phone]);
 
-  const amounts = currency === "USD" ? USD_AMOUNTS : CDF_AMOUNTS;
+  const amounts = momoAmountPresets(currency);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -150,7 +151,7 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
             type="button"
             onClick={() => {
               setCurrency("USD");
-              setAmount(10);
+              setAmount(defaultMomoAmount("USD"));
             }}
             className={`px-3 py-1.5 text-xs font-medium ${
               currency === "USD"
@@ -164,7 +165,7 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
             type="button"
             onClick={() => {
               setCurrency("CDF");
-              setAmount(10000);
+              setAmount(defaultMomoAmount("CDF"));
             }}
             className={`px-3 py-1.5 text-xs font-medium ${
               currency === "CDF"

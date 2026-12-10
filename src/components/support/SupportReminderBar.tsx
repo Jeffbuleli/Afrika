@@ -5,45 +5,35 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { SUPPORT_REMINDER } from "@/lib/support-config";
-
-const STORAGE = {
-  reads: "ai-sr-reads",
-  snooze: "ai-sr-snooze",
-  dismissed: "ai-sr-dismissed",
-};
+import {
+  getArticleReadCount,
+  incrementArticleReadCount,
+  isSupportSnoozed,
+  snoozeSupportPrompts,
+} from "@/lib/support-reminder-client";
 
 const COPY = {
   fr: {
-    text: "Africa Insight est gratuit. Un petit don aide l’hébergement.",
+    kicker: "Soutien",
+    text: "Africa Insight est gratuit. Un don couvre l’hébergement.",
     cta: "Soutenir",
     later: "Plus tard",
   },
   en: {
-    text: "Africa Insight is free to read. A small tip helps keep it online.",
+    kicker: "Support",
+    text: "Africa Insight is free. A gift helps keep it online.",
     cta: "Support",
     later: "Later",
   },
 } as const;
 
-function shouldShow(): boolean {
-  try {
-    const snooze = Number(localStorage.getItem(STORAGE.snooze) || 0);
-    if (snooze && Date.now() < snooze) return false;
-    const reads = Number(localStorage.getItem(STORAGE.reads) || 0);
-    return reads >= SUPPORT_REMINDER.articlesBeforePrompt;
-  } catch {
-    return false;
-  }
-}
-
-function snooze() {
-  const ms = SUPPORT_REMINDER.snoozeDays * 24 * 60 * 60 * 1000;
-  try {
-    localStorage.setItem(STORAGE.snooze, String(Date.now() + ms));
-    localStorage.setItem(STORAGE.dismissed, String(Date.now()));
-  } catch {
-    /* ignore */
-  }
+function barEligible(pathname: string): boolean {
+  if (pathname.includes("/support") || pathname.includes("/admin")) return false;
+  if (isSupportSnoozed()) return false;
+  const reads = getArticleReadCount();
+  if (reads >= SUPPORT_REMINDER.articlesBeforeBar) return true;
+  const home = /^\/(fr|en)\/?$/.test(pathname);
+  return home && reads >= SUPPORT_REMINDER.articlesBeforeHomeBar;
 }
 
 export function SupportReminderBar({ locale }: { locale: Locale }) {
@@ -52,28 +42,36 @@ export function SupportReminderBar({ locale }: { locale: Locale }) {
   const t = COPY[locale];
 
   useEffect(() => {
-    if (pathname.includes("/support") || pathname.includes("/admin")) {
+    if (!barEligible(pathname)) {
       setVisible(false);
       return;
     }
-    setVisible(shouldShow());
+    const delay =
+      /^\/(fr|en)\/?$/.test(pathname) ? SUPPORT_REMINDER.homeBarDelayMs : 0;
+    const id = window.setTimeout(() => setVisible(true), delay);
+    return () => window.clearTimeout(id);
   }, [pathname]);
 
   if (!visible) return null;
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-line bg-paper-deep px-4 py-3 shadow-[0_-4px_24px_rgba(26,43,72,0.08)] sm:px-6"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-navy/20 bg-paper px-4 py-3 shadow-[0_-8px_32px_rgba(26,43,72,0.12)] sm:px-6"
       role="region"
-      aria-label={t.cta}
+      aria-label={t.kicker}
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-ink">{t.text}</p>
+        <div className="min-w-0">
+          <p className="text-[10px] uppercase tracking-[0.14em] text-accent-deep">
+            {t.kicker}
+          </p>
+          <p className="text-sm text-ink">{t.text}</p>
+        </div>
         <div className="flex shrink-0 gap-2">
           <button
             type="button"
             onClick={() => {
-              snooze();
+              snoozeSupportPrompts(SUPPORT_REMINDER.snoozeDays);
               setVisible(false);
             }}
             className="border border-line px-4 py-2 text-sm text-ink-soft"
@@ -94,12 +92,7 @@ export function SupportReminderBar({ locale }: { locale: Locale }) {
 
 export function ArticleReadTracker() {
   useEffect(() => {
-    try {
-      const n = Number(localStorage.getItem(STORAGE.reads) || 0) + 1;
-      localStorage.setItem(STORAGE.reads, String(n));
-    } catch {
-      /* ignore */
-    }
+    incrementArticleReadCount();
   }, []);
   return null;
 }

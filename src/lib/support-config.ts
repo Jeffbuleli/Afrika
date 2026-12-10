@@ -56,7 +56,11 @@ export function cryptoRails(): CryptoRail[] {
 }
 
 export function momoAmountPresets(currency: "USD" | "CDF"): number[] {
-  return currency === "CDF" ? [5000, 10000, 25000] : [5, 10, 20];
+  return currency === "CDF" ? [10000, 20000, 40000] : [5, 10, 20];
+}
+
+export function defaultMomoAmount(currency: "USD" | "CDF"): number {
+  return currency === "CDF" ? 20000 : 10;
 }
 
 export function mobileMoneySupportEnabled(): boolean {
@@ -65,7 +69,12 @@ export function mobileMoneySupportEnabled(): boolean {
 
 /** Client-side support reminder (localStorage). */
 export const SUPPORT_REMINDER = {
-  articlesBeforePrompt: 3,
-  snoozeDays: 14,
-  storageVersion: 1,
+  /** Sticky bar after this many article views. */
+  articlesBeforeBar: 2,
+  /** Sticky bar on home after at least one article read. */
+  articlesBeforeHomeBar: 1,
+  /** Delay before home sticky bar (ms). */
+  homeBarDelayMs: 6_000,
+  snoozeDays: 10,
+  storageVersion: 2,
 } as const;

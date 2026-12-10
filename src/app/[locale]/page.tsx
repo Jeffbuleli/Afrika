@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { AdPlacement } from "@/components/AdSense";
 import { CategorySections } from "@/components/CategorySections";
 import { ContactSuggestions } from "@/components/ContactSuggestions";
+import { SupportPromoCard } from "@/components/support/SupportPromoCard";
 import { NewsTicker } from "@/components/NewsTicker";
 import { SecondaryTrio } from "@/components/SecondaryTrio";
 import { TopStoriesGrid } from "@/components/TopStoriesGrid";
@@ -199,6 +200,7 @@ export default async function HomePage({
       <NewsTicker items={tickerItems} locale={locale} />
       <TopStoriesGrid lead={lead} side={side} locale={locale} />
       <AdPlacement locale={locale} slotName="ADSENSE_SLOT_HOME" />
+      <SupportPromoCard locale={locale} placement="home" />
       <SecondaryTrio articles={trio} locale={locale} />
       <CategorySections
         categories={categories}

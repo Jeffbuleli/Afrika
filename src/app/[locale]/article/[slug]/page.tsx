@@ -17,6 +17,7 @@ import { formatExcerpt } from "@/lib/excerpt";
 import { articleShareImageUrl, pageAlternates, shareImages } from "@/lib/seo";
 import { articleKeywords } from "@/lib/seo-keywords";
 import { renderArticleMarkdown } from "@/lib/markdown";
+import { SupportPromoCard } from "@/components/support/SupportPromoCard";
 import { ArticleReadTracker } from "@/components/support/SupportReminderBar";
 
 type Props = {
@@ -185,6 +186,7 @@ export default async function ArticlePage({ params }: Props) {
             dangerouslySetInnerHTML={{ __html: bodyHtml }}
           />
           <AdPlacement locale={locale} slotName="ADSENSE_SLOT_ARTICLE" />
+          <SupportPromoCard locale={locale} placement="article" />
         </div>
 
         {related.length > 0 ? (
