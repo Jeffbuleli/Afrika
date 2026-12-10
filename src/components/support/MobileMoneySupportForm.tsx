@@ -44,11 +44,7 @@ const COPY = {
 const USD_AMOUNTS = [5, 10, 20];
 const CDF_AMOUNTS = [5000, 10000, 25000];
 
-type Props = {
-  locale: Locale;
-};
-
-export function PawapaySupportForm({ locale }: Props) {
+export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
   const t = COPY[locale];
   const router = useRouter();
   const [phone, setPhone] = useState("");

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CryptoRailCard } from "@/components/support/CryptoRailCard";
-import { PawapaySupportForm } from "@/components/support/PawapaySupportForm";
+import { MobileMoneySupportForm } from "@/components/support/MobileMoneySupportForm";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { pageAlternates } from "@/lib/seo";
-import { cryptoRails, pawapaySupportEnabled } from "@/lib/support-config";
+import { cryptoRails, mobileMoneySupportEnabled } from "@/lib/support-config";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -14,6 +14,7 @@ const TEXT = {
     title: "Soutenir",
     lead: "Lecture gratuite. Dons volontaires pour serveurs et sécurité — sans influence éditoriale.",
     mobile: "Mobile Money (RDC)",
+    mobileHint: "Orange Money, Airtel Money, M-Pesa — paiement sur votre téléphone.",
     mobileFallback: "Mobile Money indisponible ici pour le moment :",
     crypto: "Stablecoins",
     cryptoHint: "USDT ou USDC — vérifiez le réseau avant envoi.",
@@ -23,6 +24,7 @@ const TEXT = {
     title: "Support",
     lead: "Free to read. Voluntary gifts for hosting and security — editorial independence unchanged.",
     mobile: "Mobile money (DRC)",
+    mobileHint: "Orange Money, Airtel Money, M-Pesa — pay on your phone.",
     mobileFallback: "Mobile money is not enabled here yet:",
     crypto: "Stablecoins",
     cryptoHint: "USDT or USDC — check the network before sending.",
@@ -49,7 +51,7 @@ export default async function SupportPage({ params }: Props) {
   const locale = raw as Locale;
   const text = TEXT[locale];
   const rails = cryptoRails();
-  const momoLive = pawapaySupportEnabled();
+  const momoLive = mobileMoneySupportEnabled();
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
@@ -62,9 +64,10 @@ export default async function SupportPage({ params }: Props) {
 
       <section className="mt-12 border-t border-line pt-10">
         <h2 className="text-base font-semibold text-navy">{text.mobile}</h2>
+        <p className="mt-2 text-sm text-ink-soft">{text.mobileHint}</p>
         {momoLive ? (
           <div className="mt-6">
-            <PawapaySupportForm locale={locale} />
+            <MobileMoneySupportForm locale={locale} />
           </div>
         ) : (
           <p className="mt-3 text-sm text-ink-soft">

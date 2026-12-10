@@ -59,7 +59,7 @@ export function momoAmountPresets(currency: "USD" | "CDF"): number[] {
   return currency === "CDF" ? [5000, 10000, 25000] : [5, 10, 20];
 }
 
-export function pawapaySupportEnabled(): boolean {
+export function mobileMoneySupportEnabled(): boolean {
   return Boolean(process.env.PAWAPAY_API_TOKEN?.trim());
 }
 

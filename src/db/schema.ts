@@ -134,7 +134,7 @@ export const adminAuthLogs = sqliteTable("admin_auth_logs", {
 });
 
 /** Public suggestions / editor contact - no personal staff info exposed. */
-/** Voluntary Mobile Money support (PawaPay deposit id = primary key). */
+/** Voluntary Mobile Money support (provider deposit id = primary key). */
 export const supportMomoDeposits = sqliteTable("support_momo_deposits", {
   depositId: text("deposit_id").primaryKey(),
   phone: text("phone").notNull(),
