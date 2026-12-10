@@ -182,7 +182,7 @@ export default async function ArticlePage({ params }: Props) {
           </div>
 
           <div
-            className={`prose-article mt-8 text-left${pilotDrc ? " prose-article--goodhope-pilot" : ""}`}
+            className={`prose-article mt-8${pilotDrc ? " prose-article--goodhope-pilot" : ""}`}
             dangerouslySetInnerHTML={{ __html: bodyHtml }}
           />
           <AdPlacement locale={locale} slotName="ADSENSE_SLOT_ARTICLE" />
