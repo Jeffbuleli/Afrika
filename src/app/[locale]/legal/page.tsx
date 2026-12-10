@@ -99,6 +99,19 @@ export default async function LegalPage({ params }: Props) {
           </section>
 
           <section>
+            <h2 className="text-lg font-semibold text-navy">Soutien volontaire</h2>
+            <p className="mt-3 text-ink-soft">
+              Les contributions (Mobile Money via PawaPay, stablecoins) sont
+              optionnelles et servent à couvrir l&apos;hébergement et la sécurité.
+              L&apos;accès aux articles reste gratuit. Adresses et réseaux officiels :{" "}
+              <Link href="/fr/support" className="text-accent-deep hover:underline">
+                page Soutenir
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section>
             <h2 className="text-lg font-semibold text-navy">Responsabilité</h2>
             <p className="mt-3 text-ink-soft">
               Les analyses reflètent l&apos;état des informations disponibles au
@@ -171,6 +184,19 @@ export default async function LegalPage({ params }: Props) {
               The site may show Google AdSense ads. Google and its partners may
               use cookies to measure and personalise those ads. You can control
               personalised ads in Google Ads settings.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-semibold text-navy">Voluntary support</h2>
+            <p className="mt-3 text-ink-soft">
+              Optional contributions (mobile money via PawaPay, stablecoins) help
+              pay for hosting and security. Articles remain free to read. Official
+              addresses and networks:{" "}
+              <Link href="/en/support" className="text-accent-deep hover:underline">
+                Support page
+              </Link>
+              .
             </p>
           </section>
 
