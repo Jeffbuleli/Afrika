@@ -22,10 +22,10 @@ ENV AUTH_SECRET=$AUTH_SECRET
 ENV INDEXNOW_KEY=$INDEXNOW_KEY
 ENV DATABASE_URL=file:./data/africa-insight.db
 
+# Seed runs on the VPS via sync-seed-translations.sh — not in the image build (OOM with 4k+ articles).
 RUN npm run build \
   && mkdir -p data \
-  && npm run db:push \
-  && npm run db:seed
+  && npm run db:push
 
 FROM node:22-bookworm-slim AS runner
 WORKDIR /app
