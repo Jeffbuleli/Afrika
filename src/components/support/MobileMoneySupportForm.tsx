@@ -53,8 +53,8 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
   const t = COPY[locale];
   const router = useRouter();
   const [phone, setPhone] = useState("");
-  const [currency, setCurrency] = useState<"USD" | "CDF">("USD");
-  const [amount, setAmount] = useState(10);
+  const [currency, setCurrency] = useState<"USD" | "CDF">("CDF");
+  const [amount, setAmount] = useState(defaultMomoAmount("CDF"));
   const [paymentMethod, setPaymentMethod] = useState<MomoProviderId>("orange");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -83,6 +83,19 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
         ? detected
         : paymentMethod;
 
+    if (!amounts.includes(amount)) {
+      setErr(
+        currency === "CDF"
+          ? locale === "fr"
+            ? "Choisissez un montant en FC (10k, 20k ou 40k)."
+            : "Pick a CDF preset (10k, 20k or 40k)."
+          : locale === "fr"
+            ? "Choisissez 5, 10 ou 20 USD."
+            : "Pick $5, $10 or $20.",
+      );
+      return;
+    }
+
     setBusy(true);
     try {
       const res = await fetch("/api/support/momo/deposit", {
@@ -103,7 +116,9 @@ export function MobileMoneySupportForm({ locale }: { locale: Locale }) {
       if (!res.ok || !json.depositId) {
         if (json.error === "operator_mismatch") setErr(t.errMismatch);
         else if (json.error === "africell_unsupported") setErr(t.errAfricell);
-        else setErr(json.message || t.errPay);
+        else if (json.error === "invalid_amount" && json.message) setErr(json.message);
+        else if (json.error === "payment_rejected" && json.message) setErr(json.message);
+        else setErr(json.message || `${t.errPay} (${json.error || res.status})`);
         return;
       }
       router.push(

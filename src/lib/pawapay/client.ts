@@ -80,15 +80,33 @@ export function unwrapDepositStatus(
   return remote;
 }
 
+function failureFromBody(json: unknown): string | null {
+  if (!json || typeof json !== "object") return null;
+  const o = json as Record<string, unknown>;
+  const fr = o.failureReason;
+  if (fr && typeof fr === "object") {
+    const f = fr as Record<string, unknown>;
+    const msg = f.failureMessage != null ? String(f.failureMessage).trim() : "";
+    const code = f.failureCode != null ? String(f.failureCode).trim() : "";
+    if (msg) return msg;
+    if (code) return code;
+  }
+  if (o.errorMessage != null) return String(o.errorMessage).trim();
+  if (o.errorCode != null) return String(o.errorCode).trim();
+  if (Array.isArray(o.errors) && o.errors[0] && typeof o.errors[0] === "object") {
+    const e = o.errors[0] as Record<string, unknown>;
+    if (e.message) return String(e.message).trim();
+    if (e.code) return String(e.code).trim();
+  }
+  const st = o.status != null ? String(o.status).trim() : "";
+  if (st && !isAccepted(st)) return st;
+  return null;
+}
+
 export function pawapayFailureMessage(
   payload: PawapayInitResponse | PawapayStatusResponse | null | undefined,
 ): string | null {
-  if (!payload?.failureReason) return null;
-  return (
-    payload.failureReason.failureMessage?.trim() ||
-    payload.failureReason.failureCode?.trim() ||
-    null
-  );
+  return failureFromBody(payload);
 }
 
 async function pawapayFetch<T>(
@@ -118,6 +136,10 @@ async function pawapayFetch<T>(
   }
   if (!res.ok && (!json || typeof json !== "object")) {
     throw new Error(`pawapay_http_${res.status}`);
+  }
+  if (!res.ok && json && typeof json === "object") {
+    const detail = failureFromBody(json);
+    if (detail) throw new Error(`pawapay_api:${detail}`);
   }
   return json as T;
 }

@@ -19,6 +19,12 @@
 
 PawaPay rejects deposits when the **provider id does not match the phone prefix**. The API uses MSISDN detection (same prefix map as McBuleli). If the UI operator disagrees with `243…`, the form returns `operator_mismatch`.
 
+## Amounts / currency
+
+- Presets: **CDF** 10 000 / 20 000 / 40 000 (default 20 000) ; **USD** 5 / 10 / 20 (default 5).
+- Mixing currency and amount (e.g. USD + 20 000) returns `invalid_amount` — the form resets presets when switching currency.
+- If USD is rejected by PawaPay for your merchant, try **CDF** (common on DRC wallets).
+
 ## Debug
 
 - Init refused: response `message` carries PawaPay `failureReason` when present.

@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { supportMomoDeposits } from "@/db/schema";
 import {
   resolveMomoProvider,
+  toPawapayProviderId,
   type MomoProviderId,
 } from "@/lib/pawapay/momo-providers";
 import {
@@ -55,24 +56,23 @@ export async function POST(req: Request) {
     );
   }
 
-  if (network.detected && !network.matched) {
-    return NextResponse.json(
-      {
-        error: "operator_mismatch",
-        message:
-          "Le numéro ne correspond pas à l'opérateur choisi. Sélectionnez le réseau affiché pour ce 243…",
-      },
-      { status: 400 },
-    );
-  }
-
+  // Always bill the MSISDN-detected network (same as McBuleli wallet).
   const method = network.method as MomoProviderId;
 
   const currency = body.currency === "CDF" ? "CDF" : "USD";
   const amount = Number(body.amount);
   const allowed = momoAmountPresets(currency);
-  if (!allowed.includes(amount)) {
-    return NextResponse.json({ error: "invalid_amount" }, { status: 400 });
+  if (!Number.isFinite(amount) || !allowed.includes(amount)) {
+    return NextResponse.json(
+      {
+        error: "invalid_amount",
+        message:
+          currency === "CDF"
+            ? `Montant CDF invalide. Choisissez : ${allowed.join(", ")} FC.`
+            : `Invalid USD amount. Choose: $${allowed.join(", $")}.`,
+      },
+      { status: 400 },
+    );
   }
 
   const depositId = randomUUID();
@@ -87,12 +87,13 @@ export async function POST(req: Request) {
   });
 
   try {
+    const providerId = toPawapayProviderId(method);
     const r = await pawapayDeposit({
       depositId,
       amount,
       currency,
       phoneNumber: phone,
-      provider: method,
+      provider: providerId,
       customerMessage: "Africa Insight",
     });
 
@@ -134,7 +135,9 @@ export async function POST(req: Request) {
         message:
           msg.startsWith("pawapay_http_") || msg.startsWith("pawapay_invalid_json")
             ? "Service paiement indisponible — réessayez plus tard."
-            : msg,
+            : msg.startsWith("pawapay_api:")
+              ? msg.slice("pawapay_api:".length)
+              : msg,
       },
       { status: 502 },
     );

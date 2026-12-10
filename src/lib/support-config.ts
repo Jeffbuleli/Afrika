@@ -60,7 +60,7 @@ export function momoAmountPresets(currency: "USD" | "CDF"): number[] {
 }
 
 export function defaultMomoAmount(currency: "USD" | "CDF"): number {
-  return currency === "CDF" ? 20000 : 10;
+  return currency === "CDF" ? 20000 : 5;
 }
 
 export function mobileMoneySupportEnabled(): boolean {
