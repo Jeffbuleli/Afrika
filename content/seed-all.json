@@ -2,8 +2,8 @@
   {
     "slug": "drc-cobalt-copper-operational-copperbelt-oct-2026",
     "category": "economie",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 1,
     "publishedAt": "2026-11-02T12:00:00.000Z",
     "image": "/covers/Kamoto_Mine_panoramio_goodhope_pilot.jpg",
     "title": "RDC : cobalt et cuivre - ce qui est opérationnel sur le Copperbelt - et ce qui reste annoncé à Kinshasa et Bruxelles",
@@ -34963,7 +34963,7 @@
   {
     "slug": "mali-malian-armed-forces-conduct-multiple-airstrikes-in-s-gou-and-mopt",
     "category": "securite",
-    "featured": true,
+    "featured": false,
     "publishedAt": "2026-01-18T09:00:00.000Z",
     "image": "/covers/1280px-Al_Taif__Khartoum__Sudan_-_panoramio.jpg",
     "title": "Mali | Malian Armed Forces Conduct Multiple Airstrikes in Ségou and Mopti",
@@ -34978,8 +34978,7 @@
     "coverImageAltEn": "Cover - Al Taif Khartoum Sudan - panoramio",
     "country": "MALI",
     "source": "Mali_Jan_18.txt",
-    "rank": 5,
-    "homeSlot": 5
+    "rank": 50
   },
   {
     "slug": "new-year-s-greetings-to-the-minister-of-foreign-affairs-staff-reaffirm",
@@ -64864,8 +64863,8 @@
   {
     "slug": "outgoing-rwanda-envoy-to-poland-credited-with-deepening-bilateral-ties",
     "category": "politique",
-    "featured": true,
-    "rank": 7,
+    "featured": false,
+    "rank": 55,
     "publishedAt": "2026-08-13T11:00:00.000Z",
     "image": "/covers/1280px-An_aerial_of_Kigali_Convention_Center_on_June_19__201_8a0e5f11cc.jpg",
     "title": "L'ambassadeur sortant du Rwanda en Pologne salué pour avoir approfondi les liens bilatéraux",
@@ -64879,8 +64878,7 @@
     "country": "RWANDA",
     "source": "RWANDA_August_15_REPORT.txt",
     "coverImageAltFr": "Illustration - An aerial of Kigali Convention Center on June 19 201 8a0e5f11cc",
-    "coverImageAltEn": "Cover - An aerial of Kigali Convention Center on June 19 201 8a0e5f11cc",
-    "homeSlot": 7
+    "coverImageAltEn": "Cover - An aerial of Kigali Convention Center on June 19 201 8a0e5f11cc"
   },
   {
     "slug": "parliament-seeks-probes-into-public-funds-and-delayed-projects",
@@ -65085,8 +65083,8 @@
   {
     "slug": "rwanda-backs-electric-motorcycles-with-rwf4-5-billion-financing-deal",
     "category": "economie",
-    "featured": true,
-    "rank": 18,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-08-14T12:00:00.000Z",
     "image": "/covers/1280px-Paul_Kagame_MSC_2017.jpg",
     "title": "Le Rwanda soutient les motos électriques avec un accord de financement de 4,5 milliards de Rwf",
@@ -65100,8 +65098,7 @@
     "country": "RWANDA",
     "source": "RWANDA_August_15_REPORT.txt",
     "coverImageAltFr": "Illustration - Kigali skyline",
-    "coverImageAltEn": "Cover - Kigali skyline",
-    "homeSlot": 18
+    "coverImageAltEn": "Cover - Kigali skyline"
   },
   {
     "slug": "rwanda-frames-conservation-as-green-economy-asset",
@@ -68406,8 +68403,8 @@
   {
     "slug": "ghanaian-vice-president-arrives-in-kigali-for-africa-governance-forum",
     "category": "politique",
-    "featured": true,
-    "rank": 16,
+    "featured": false,
+    "rank": 55,
     "publishedAt": "2026-08-24T12:00:00.000Z",
     "image": "/covers/1280px-Paul_Kagame_MSC_2017.jpg",
     "title": "La Vice-Présidente Ghanéenne Arrive À Kigali Pour Le Forum Africa Governance",
@@ -68421,14 +68418,13 @@
     "country": "RWANDA",
     "source": "RWANDA_August_31_REPORT.txt",
     "coverImageAltFr": "La Vice-Présidente Ghanéenne Arrive À Kigali Pour Le Forum Africa Governance",
-    "coverImageAltEn": "Ghanaian Vice President Arrives In Kigali For Africa Governance Forum",
-    "homeSlot": 16
+    "coverImageAltEn": "Ghanaian Vice President Arrives In Kigali For Africa Governance Forum"
   },
   {
     "slug": "ghanaian-vice-president-engages-diaspora-community-in-kigali",
     "category": "politique",
-    "featured": true,
-    "rank": 11,
+    "featured": false,
+    "rank": 55,
     "publishedAt": "2026-08-27T15:00:00.000Z",
     "image": "/covers/1280px-Paul_Kagame_2014.jpg",
     "title": "La vice-présidente ghanéenne engage la communauté diasporique à Kigali",
@@ -68442,8 +68438,7 @@
     "country": "RWANDA",
     "source": "RWANDA_August_31_REPORT.txt",
     "coverImageAltFr": "La vice-présidente ghanéenne engage la communauté diasporique à Kigali",
-    "coverImageAltEn": "Ghanaian Vice President Engages Diaspora Community In Kigali",
-    "homeSlot": 11
+    "coverImageAltEn": "Ghanaian Vice President Engages Diaspora Community In Kigali"
   },
   {
     "slug": "kagame-and-mbeki-discuss-governance-after-kigali-forum",
@@ -68468,8 +68463,8 @@
   {
     "slug": "kagame-says-fdlr-threat-keeps-rwanda-engaged-in-eastern-congo-crisis",
     "category": "politique",
-    "featured": true,
-    "rank": 14,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-08-25T13:00:00.000Z",
     "image": "/covers/1280px-Paul_Kagame__2018-06-13_.jpg",
     "title": "Kagame déclare que la menace FDLR maintient le Rwanda engagé dans la crise de l'Est du Congo",
@@ -68483,8 +68478,7 @@
     "country": "RWANDA",
     "source": "RWANDA_August_31_REPORT.txt",
     "coverImageAltFr": "Kagame déclare que la menace FDLR maintient le Rwanda engagé dans la crise de l'Est du Congo",
-    "coverImageAltEn": "Kagame Says FDLR Threat Keeps Rwanda Engaged In Eastern Congo Crisis",
-    "homeSlot": 14
+    "coverImageAltEn": "Kagame Says FDLR Threat Keeps Rwanda Engaged In Eastern Congo Crisis"
   },
   {
     "slug": "kagame-says-he-stopped-personal-football-funding-over-discipline-concern-d7f7f4",
@@ -69009,8 +69003,8 @@
   {
     "slug": "rwanda-raises-policy-rate-to-8-75-percent-as-inflation-stays-elevated",
     "category": "economie",
-    "featured": true,
-    "rank": 2,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-08-27T15:00:00.000Z",
     "image": "/covers/1280px-An_aerial_of_Kigali_Convention_Center_on_June_19__201_8a0e5f11cc.jpg",
     "title": "Le Rwanda augmente son taux directeur à 8,75 % alors que l'inflation reste élevée",
@@ -69024,8 +69018,7 @@
     "country": "RWANDA",
     "source": "RWANDA_August_31_REPORT.txt",
     "coverImageAltFr": "Le Rwanda augmente son taux directeur à 8,75 % alors que l'inflation reste élevée",
-    "coverImageAltEn": "Rwanda Raises Policy Rate To 8.75 Percent As Inflation Stays Elevated",
-    "homeSlot": 2
+    "coverImageAltEn": "Rwanda Raises Policy Rate To 8.75 Percent As Inflation Stays Elevated"
   },
   {
     "slug": "rwanda-reclaims-undeveloped-industrial-plots-to-improve-land-use",
@@ -69790,8 +69783,8 @@
   {
     "slug": "bobi-wine-backs-olara-otunnu-for-un-secretary-general-bid",
     "category": "politique",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 12,
     "publishedAt": "2026-08-27T15:00:00.000Z",
     "image": "/covers/KampalaSkyline.jpg",
     "title": "Bobi Wine soutient Olara Otunnu pour le poste de secrétaire général de l'ONU",
@@ -70271,8 +70264,8 @@
   {
     "slug": "museveni-opens-125-million-roofings-steel-plant-in-namanve",
     "category": "economie",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 4,
     "publishedAt": "2026-08-26T14:00:00.000Z",
     "image": "/covers/Yoweri_Museveni_September_2015.jpg",
     "title": "Museveni inaugure une usine d'acier Roofings de 125 millions de dollars à Namanve",
@@ -70313,7 +70306,7 @@
     "slug": "eacop-nears-completion-as-oil-developers-emphasize-environmental-restora-325f81",
     "category": "economie",
     "featured": true,
-    "rank": 4,
+    "rank": 8,
     "publishedAt": "2026-08-27T15:00:00.000Z",
     "image": "/covers/1280px-Lake_Victoria-_Kampala-Uganda_1.jpg",
     "title": "L'EACOP Approche de l'Achèvement Alors Que les Développeurs Pétroliers Insistent sur la Restauration Environnementale",
@@ -70328,7 +70321,7 @@
     "source": "UGANDA_August_31_REPORT.txt",
     "coverImageAltFr": "L'EACOP Approche de l'Achèvement Alors Que les Développeurs Pétroliers Insistent sur la Restauration Environnementale",
     "coverImageAltEn": "EACOP Nears Completion As Oil Developers Emphasize Environmental Restoration",
-    "homeSlot": 4
+    "homeSlot": 8
   },
   {
     "slug": "parliament-delays-scrutiny-of-digital-number-plate-rollout",
@@ -70453,8 +70446,8 @@
   {
     "slug": "high-costs-and-information-gaps-slow-solar-uptake-among-farmers",
     "category": "economie",
-    "featured": true,
-    "rank": 9,
+    "featured": false,
+    "rank": 53,
     "publishedAt": "2026-08-31T09:00:00.000Z",
     "image": "/covers/1280px-Lake_Victoria-_Kampala-Uganda_2.jpg",
     "title": "Les coûts élevés et le manque d'informations ralentissent l'adoption de l'énergie solaire chez les agriculteurs",
@@ -70468,8 +70461,7 @@
     "country": "UGANDA",
     "source": "UGANDA_August_31_REPORT.txt",
     "coverImageAltFr": "Illustration - Lake Victoria- Kampala-Uganda 2",
-    "coverImageAltEn": "Cover - Lake Victoria- Kampala-Uganda 2",
-    "homeSlot": 9
+    "coverImageAltEn": "Cover - Lake Victoria- Kampala-Uganda 2"
   },
   {
     "slug": "parliament-cafeteria-closure-exposes-procurement-dispute-over-shs2-billi-f57f73",
@@ -71274,8 +71266,8 @@
   {
     "slug": "central-bank-launches-platform-to-track-foreign-capital-flows",
     "category": "economie",
-    "featured": true,
-    "rank": 12,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-08-26T14:00:00.000Z",
     "image": "/covers/1280px-Al_Taif__Khartoum__Sudan_-_panoramio.jpg",
     "title": "La Banque centrale lance une plateforme pour suivre les flux de capitaux étrangers",
@@ -71289,8 +71281,7 @@
     "country": "SUDAN",
     "source": "SUDAN_August_31_REPORT.txt",
     "coverImageAltFr": "Illustration - Al Taif Khartoum Sudan - panoramio",
-    "coverImageAltEn": "Cover - Al Taif Khartoum Sudan - panoramio",
-    "homeSlot": 12
+    "coverImageAltEn": "Cover - Al Taif Khartoum Sudan - panoramio"
   },
   {
     "slug": "central-bank-reviews-fx-interventions-as-currency-pressure-persists",
@@ -71415,8 +71406,8 @@
   {
     "slug": "sudan-forms-crisis-cell-as-pound-hits-record-low",
     "category": "economie",
-    "featured": true,
-    "rank": 3,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-08-31T09:00:00.000Z",
     "image": "/covers/1280px-Al_Taif__Khartoum__Sudan_-_panoramio.jpg",
     "title": "Le Soudan forme une cellule de crise alors que la livre atteint un niveau record",
@@ -71430,8 +71421,7 @@
     "country": "SUDAN",
     "source": "SUDAN_August_31_REPORT.txt",
     "coverImageAltFr": "Le Soudan forme une cellule de crise alors que la livre atteint un niveau record",
-    "coverImageAltEn": "Sudan Forms Crisis Cell As Pound Hits Record Low",
-    "homeSlot": 3
+    "coverImageAltEn": "Sudan Forms Crisis Cell As Pound Hits Record Low"
   },
   {
     "slug": "sudan-moves-to-formalize-gulf-remittances-through-digital-payments",
@@ -71716,8 +71706,8 @@
   {
     "slug": "chad-blocks-desert-routes-used-by-sudanese-armed-groups",
     "category": "securite",
-    "featured": true,
-    "rank": 8,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-08-31T09:00:00.000Z",
     "image": "/covers/1280px-Al_Taif__Khartoum__Sudan_-_panoramio.jpg",
     "title": "Le Tchad bloque les routes désertiques utilisées par les groupes armés soudanais",
@@ -71731,8 +71721,7 @@
     "country": "SUDAN",
     "source": "SUDAN_August_31_REPORT.txt",
     "coverImageAltFr": "Illustration - Al Taif Khartoum Sudan - panoramio",
-    "coverImageAltEn": "Cover - Al Taif Khartoum Sudan - panoramio",
-    "homeSlot": 8
+    "coverImageAltEn": "Cover - Al Taif Khartoum Sudan - panoramio"
   },
   {
     "slug": "darfur-aid-cuts-deepen-humanitarian-breakdown",
@@ -79737,8 +79726,8 @@
   {
     "slug": "corap-demands-publication-of-perenco-environmental-audit-at-muanda",
     "category": "economie",
-    "featured": true,
-    "rank": 20,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-10-28T16:00:00.000Z",
     "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
     "title": "CORAP exige la publication immédiate de l'audit environnemental de Perenco à Muanda",
@@ -79752,8 +79741,7 @@
     "country": "DRC",
     "source": "DRC_October_31_REPORT.txt",
     "coverImageAltFr": "CORAP exige la publication immédiate de l'audit environnemental de Perenco à Muanda",
-    "coverImageAltEn": "Kinshasa, La Gombe",
-    "homeSlot": 20
+    "coverImageAltEn": "Kinshasa, La Gombe"
   },
   {
     "slug": "alternative-mining-indaba-focuses-strategic-minerals-accords-and-special-ef9c4f",
@@ -81118,8 +81106,8 @@
   {
     "slug": "frn-shelling-from-kibati-and-kashebere-kills-child-at-kangati",
     "category": "securite",
-    "featured": true,
-    "rank": 19,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-10-29T17:00:00.000Z",
     "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
     "title": "FRN tirs de mortier de Kibati et Kashebere tuent un enfant à Kangati",
@@ -81133,14 +81121,13 @@
     "country": "DRC",
     "source": "DRC_October_31_REPORT.txt",
     "coverImageAltFr": "FRN tirs de mortier de Kibati et Kashebere tuent un enfant à Kangati",
-    "coverImageAltEn": "Kinshasa, La Gombe",
-    "homeSlot": 19
+    "coverImageAltEn": "Kinshasa, La Gombe"
   },
   {
     "slug": "wazalendo-offensive-on-burubi-hills-paralyzes-kashebere",
     "category": "securite",
-    "featured": true,
-    "rank": 17,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-10-30T08:00:00.000Z",
     "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
     "title": "L'offensive Wazalendo sur les collines Burubi paralyse Kashebere",
@@ -81154,8 +81141,7 @@
     "country": "DRC",
     "source": "DRC_October_31_REPORT.txt",
     "coverImageAltFr": "L'offensive Wazalendo sur les collines Burubi paralyse Kashebere",
-    "coverImageAltEn": "Kinshasa, La Gombe",
-    "homeSlot": 17
+    "coverImageAltEn": "Kinshasa, La Gombe"
   },
   {
     "slug": "senate-clears-referendum-bill-with-a-citizen-petition-route",
@@ -81820,8 +81806,8 @@
   {
     "slug": "kindu-nurses-strike-cuts-the-hospital-to-about-twenty-patients",
     "category": "societe",
-    "featured": true,
-    "rank": 15,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-11-09T17:00:00.000Z",
     "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
     "title": "Grève des infirmiers à Kindu réduit l'hôpital à une vingtaine de patients",
@@ -81835,8 +81821,7 @@
     "country": "DRC",
     "source": "DRC_November_15_REPORT.txt",
     "coverImageAltFr": "Grève des infirmiers à Kindu réduit l'hôpital à une vingtaine de patients",
-    "coverImageAltEn": "Kinshasa, La Gombe",
-    "homeSlot": 15
+    "coverImageAltEn": "Kinshasa, La Gombe"
   },
   {
     "slug": "national-sitrep-records-72-new-ebola-cases-and-46-deaths-in-a-day",
@@ -82001,8 +81986,8 @@
   {
     "slug": "minaku-leaves-detention-under-controlled-judicial-liberty",
     "category": "justice",
-    "featured": true,
-    "rank": 13,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-11-10T08:00:00.000Z",
     "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
     "title": "Minaku libéré sous contrôle judiciaire",
@@ -82016,8 +82001,7 @@
     "country": "DRC",
     "source": "DRC_November_15_REPORT.txt",
     "coverImageAltFr": "Minaku libéré sous contrôle judiciaire",
-    "coverImageAltEn": "Le président de l’Assemblée nationale, Aubin Minaku, à gauche, le Premier ministre Samy Badibanga, au centre, et le Directeur de cabinet du président Joseph Kabila, Néhémie Mwilanya, présents au lancement du dialogue politique, à Kinshasa, RDC, 8 décembre 2016.",
-    "homeSlot": 13
+    "coverImageAltEn": "Le président de l’Assemblée nationale, Aubin Minaku, à gauche, le Premier ministre Samy Badibanga, au centre, et le Directeur de cabinet du président Joseph Kabila, Néhémie Mwilanya, présents au lancement du dialogue politique, à Kinshasa, RDC, 8 décembre 2016."
   },
   {
     "slug": "prosecutor-general-backs-illness-account-in-the-lomboto-death",
@@ -82502,8 +82486,8 @@
   {
     "slug": "tshisekedi-opens-phnom-penh-with-the-oif-ballot-still-open",
     "category": "politique",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-15T13:00:00.000Z",
     "image": "/covers/Félix_Tshisekedi_in_2021.jpg",
     "title": "Tshisekedi ouvre Phnom Penh avec le bulletin de l'OIF toujours ouvert",
@@ -82862,8 +82846,8 @@
   {
     "slug": "bank-liquidity-tightens-after-a-large-central-bank-injection",
     "category": "economie",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-19T17:00:00.000Z",
     "image": "/covers/Tshisekedi__46615782065___cropped_.jpg",
     "title": "Liquidité bancaire resserre après une grande injection de la banque centrale",
@@ -83202,8 +83186,8 @@
   {
     "slug": "drone-fire-damages-schools-and-churches-on-the-bunyakiri-axis",
     "category": "societe",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-15T13:00:00.000Z",
     "image": "/covers/DRC_classroom.jpg",
     "title": "Drones faire feu sur des écoles et des églises dans L'Axe de Bunyakiri",
@@ -83642,8 +83626,8 @@
   {
     "slug": "heavy-fighting-and-drone-strikes-hit-the-bunyakiri-axis-on-15-november",
     "category": "securite",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-15T13:00:00.000Z",
     "image": "/covers/Bukavu__DR_congo__2021.jpg",
     "title": "Lutte acharnée et frappes de drones frappent l'axe Bunyakiri le 15 novembre",
@@ -83662,8 +83646,8 @@
   {
     "slug": "vukuka-losse-death-roll-reaches-eleven-after-late-finds",
     "category": "securite",
-    "featured": true,
-    "rank": 10,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-11-15T13:00:00.000Z",
     "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
     "title": "Mort subite à Vukuka-Losse porte le bilan à onze après découvertes tardives",
@@ -83677,8 +83661,7 @@
     "country": "DRC",
     "source": "DRC_November_30_REPORT.txt",
     "coverImageAltFr": "Mort subite à Vukuka-Losse porte le bilan à onze après découvertes tardives",
-    "coverImageAltEn": "Kinshasa, La Gombe",
-    "homeSlot": 10
+    "coverImageAltEn": "Kinshasa, La Gombe"
   },
   {
     "slug": "fardc-pushes-at-kambali-as-the-rn3-battle-widens",
@@ -83863,8 +83846,8 @@
   {
     "slug": "machumbi-hill-sees-four-clashes-in-one-week",
     "category": "securite",
-    "featured": true,
-    "rank": 1,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-11-21T09:00:00.000Z",
     "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
     "title": "Machumbi hill voit quatre affrontements en une semaine",
@@ -83878,14 +83861,13 @@
     "country": "DRC",
     "source": "DRC_November_30_REPORT.txt",
     "coverImageAltFr": "Machumbi hill voit quatre affrontements en une semaine",
-    "coverImageAltEn": "Kinshasa, La Gombe",
-    "homeSlot": 1
+    "coverImageAltEn": "Kinshasa, La Gombe"
   },
   {
     "slug": "kautu-repels-an-frn-night-attack-at-the-masisi-walikale-gate",
     "category": "securite",
-    "featured": true,
-    "rank": 6,
+    "featured": false,
+    "rank": 50,
     "publishedAt": "2026-11-21T09:00:00.000Z",
     "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
     "title": "Kautu repousse une attaque FRN à la porte de Masisi-Walikale",
@@ -83899,8 +83881,7 @@
     "country": "DRC",
     "source": "DRC_November_30_REPORT.txt",
     "coverImageAltFr": "Kautu repousse une attaque FRN à la porte de Masisi-Walikale",
-    "coverImageAltEn": "Kinshasa, La Gombe",
-    "homeSlot": 6
+    "coverImageAltEn": "Kinshasa, La Gombe"
   },
   {
     "slug": "mambasa-carries-an-estimated-100-000-displaced-since-march",
@@ -90405,8 +90386,8 @@
   {
     "slug": "francophonie-summit-defers-the-leadership-vote-and-binds-rwanda-to-stand-d6b9c9",
     "category": "politique",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-16T14:00:00.000Z",
     "image": "/covers/Félix_Tshisekedi_in_2021.jpg",
     "title": "Sommet de la francophonie repousse le vote sur la succession et impose au Rwanda de se retirer en 2027",
@@ -90705,8 +90686,8 @@
   {
     "slug": "five-year-treasury-bond-prices-at-eleven-percent-after-sevenfold-oversub-29c37a",
     "category": "economie",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-12T10:00:00.000Z",
     "image": "/covers/Kicukiro_high_way_road.jpg",
     "title": "Bons du trésor à 11 % après sept fois la souscription",
@@ -91045,8 +91026,8 @@
   {
     "slug": "school-enrollment-appeals-follow-returnee-intake-at-kijote",
     "category": "societe",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-15T13:00:00.000Z",
     "image": "/covers/DRC_classroom.jpg",
     "title": "Appels à l'inscription scolaire suite à l'entrée des retournés à Kijote",
@@ -91505,8 +91486,8 @@
   {
     "slug": "kagame-attends-phnom-penh-as-the-oif-ballot-collapses",
     "category": "securite",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-15T13:00:00.000Z",
     "image": "/covers/President_Paul_Kagame__portrait_.jpg",
     "title": "Kagame assiste à Phnom Penh tandis que le vote de l'OIF S'Effondre",
@@ -98505,8 +98486,8 @@
   {
     "slug": "quintet-rejects-parallel-governments-as-fighting-escalates",
     "category": "politique",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-13T11:00:00.000Z",
     "image": "/covers/ISS-64_Khartoum__Sudan.jpg",
     "title": "Quintette rejette les gouvernements parallèles alors que les combats s'intensifient",
@@ -98785,8 +98766,8 @@
   {
     "slug": "wfp-puts-the-local-food-basket-at-5-900-pounds-for-october",
     "category": "economie",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-15T13:00:00.000Z",
     "image": "/covers/Sunset_on_Lake_Kivu__Goma__DRC_-_panoramio.jpg",
     "title": "Le Programme alimentaire mondial fixe le panier alimentaire local à 5 900 livres pour octobre",
@@ -99065,8 +99046,8 @@
   {
     "slug": "north-kordofan-panel-targets-cholera-in-sheikan-camps",
     "category": "societe",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-17T15:00:00.000Z",
     "image": "/covers/1280px-La_Gombe__Kinshasa__RDC.jpg",
     "title": "Le comité sanitaire du Kordofan-Nord cible le choléra dans les camps de Sheikan",
@@ -99585,8 +99566,8 @@
   {
     "slug": "un-rights-office-says-drones-killed-more-than-sixteen-hundred-civilians",
     "category": "securite",
-    "featured": false,
-    "rank": 50,
+    "featured": true,
+    "rank": 8,
     "publishedAt": "2026-11-17T15:00:00.000Z",
     "image": "/covers/Shore_of_the_East_River_with_Headquarters_of_the_United_Nations__New_York_City__20231005_1.jpg",
     "title": "Au soudan, l'ONU attribue plus de 1 600 morts civiles à des frappes de drones",
