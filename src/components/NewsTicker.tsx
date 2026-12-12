@@ -13,8 +13,8 @@ export type TickerItem = {
 const TREND_POLL_MS = 5 * 60_000;
 
 const COPY = {
-  fr: { label: "Tendances", more: "Lire plus" },
-  en: { label: "Trends", more: "Read more" },
+  fr: { label: "Tendances" },
+  en: { label: "Trends" },
 } as const;
 
 export function NewsTicker({
@@ -78,7 +78,6 @@ export function NewsTicker({
   if (!items.length) return null;
 
   const loop = [...items, ...items];
-  const moreHref = `/${locale}/article/${items[0].slug}`;
 
   return (
     <div className="sticky z-30 px-4 pt-3 sm:px-6" style={{ top }}>
@@ -109,12 +108,6 @@ export function NewsTicker({
             ))}
           </div>
         </div>
-        <Link
-          href={moreHref}
-          className="flex shrink-0 items-center self-center px-3 text-xs font-semibold text-gold hover:text-gold/90 sm:px-4 sm:text-sm"
-        >
-          {t.more} →
-        </Link>
       </div>
     </div>
   );

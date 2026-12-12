@@ -108,18 +108,20 @@ export function MarketTape({ locale }: { locale: Locale }) {
 
   return (
     <div className="px-4 pb-2 pt-2 sm:px-6">
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-md border border-line bg-paper shadow-[0_4px_20px_rgba(26,43,72,0.06)]">
-        <div className="flex items-center gap-2 border-b border-line/80 px-3 py-2 sm:px-4">
+      <div className="mx-auto flex max-w-6xl items-stretch overflow-hidden rounded-md border border-line bg-paper shadow-[0_4px_20px_rgba(26,43,72,0.06)]">
+        <div className="flex shrink-0 items-center gap-2 border-r border-line/80 bg-paper px-3 py-2.5 sm:px-4">
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-40" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
           </span>
-          <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-navy sm:text-xs">
+          <p className="whitespace-nowrap text-[0.65rem] font-bold uppercase tracking-[0.14em] text-navy sm:text-xs">
             {t.crypto}
           </p>
-          <span className="ml-auto text-[0.6rem] text-ink-soft">{t.live}</span>
+          <span className="hidden text-[0.6rem] text-ink-soft sm:inline">
+            {t.live}
+          </span>
         </div>
-        <div className="relative overflow-hidden py-2.5">
+        <div className="relative min-w-0 flex-1 overflow-hidden py-2.5">
           <div className="tape-track flex items-center divide-x divide-line/80">
             {loop.map((row, i) => (
               <CryptoTapeCell key={`${row.id}-${i}`} row={row} />
