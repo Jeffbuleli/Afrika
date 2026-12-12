@@ -11,6 +11,12 @@ export type TickerItem = {
 };
 
 const TREND_POLL_MS = 5 * 60_000;
+const ROTATE_MS = 8_000;
+
+const COPY = {
+  fr: { label: "Tendances", more: "Lire plus" },
+  en: { label: "Trends", more: "Read more" },
+} as const;
 
 export function NewsTicker({
   fallbackItems,
@@ -19,20 +25,21 @@ export function NewsTicker({
   fallbackItems: TickerItem[];
   locale: Locale;
 }) {
+  const t = COPY[locale];
   const [top, setTop] = useState(0);
   const [items, setItems] = useState<TickerItem[]>(fallbackItems);
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     setItems(fallbackItems);
+    setIndex(0);
   }, [fallbackItems]);
 
   useEffect(() => {
     const header = document.querySelector<HTMLElement>("[data-site-header]");
     if (!header) return;
-
     const sync = () => setTop(header.getBoundingClientRect().height);
     sync();
-
     const observer = new ResizeObserver(sync);
     observer.observe(header);
     window.addEventListener("resize", sync);
@@ -58,9 +65,10 @@ export function NewsTicker({
           json.items.length >= 3
         ) {
           setItems(json.items);
+          setIndex(0);
         }
       } catch {
-        /* keep fallback / last trending */
+        /* keep */
       }
     };
     void pull();
@@ -71,48 +79,43 @@ export function NewsTicker({
     };
   }, [locale]);
 
+  useEffect(() => {
+    if (items.length < 2) return;
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % items.length);
+    }, ROTATE_MS);
+    return () => window.clearInterval(id);
+  }, [items.length]);
+
   if (!items.length) return null;
 
-  const loop = [...items, ...items];
-  const label = locale === "fr" ? "Tendances" : "Trends";
+  const current = items[index] ?? items[0];
+  const href = `/${locale}/article/${current.slug}`;
 
   return (
     <div
-      className="sticky z-30 border-b border-line bg-navy text-paper overflow-hidden shadow-[0_6px_18px_rgba(26,43,72,0.12)]"
+      className="sticky z-30 px-4 pt-3 sm:px-6"
       style={{ top }}
     >
-      <div className="mx-auto flex max-w-6xl items-stretch">
-        <div className="shrink-0 bg-gold px-3 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-navy sm:px-4">
-          {label}
-        </div>
-        <div className="relative min-w-0 flex-1 overflow-hidden">
-          <div className="ticker-track flex whitespace-nowrap py-2.5">
-            {loop.map((item, i) => (
-              <Link
-                key={`${item.slug}-${i}`}
-                href={`/${locale}/article/${item.slug}`}
-                aria-label={item.title}
-                className="mx-4 inline-flex items-center gap-2 text-sm hover:text-paper/90 sm:mx-6"
-              >
-                <span
-                  className="text-gold uppercase tracking-[0.12em] text-[0.65rem]"
-                  aria-hidden
-                >
-                  {item.categoryLabel}
-                </span>
-                <span className="text-paper/50" aria-hidden>
-                  -
-                </span>
-                <span
-                  className="max-w-[16rem] truncate sm:max-w-[28rem]"
-                  aria-hidden
-                >
-                  {item.title}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
+      <div className="mx-auto flex max-w-6xl items-center gap-3 rounded-md bg-[#141c28] px-3 py-2.5 text-paper shadow-[0_8px_24px_rgba(0,0,0,0.18)] sm:gap-4 sm:px-4 sm:py-3">
+        <span className="shrink-0 rounded-sm bg-accent-deep px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-paper sm:px-3 sm:text-[0.7rem]">
+          {t.label}
+        </span>
+        <span className="hidden h-5 w-px shrink-0 bg-paper/20 sm:block" aria-hidden />
+        <Link
+          href={href}
+          className="min-w-0 flex-1 truncate text-sm text-paper/95 transition-opacity hover:text-paper sm:text-[0.95rem]"
+          key={current.slug}
+        >
+          <span className="sr-only">{current.categoryLabel}: </span>
+          {current.title}
+        </Link>
+        <Link
+          href={href}
+          className="shrink-0 text-xs font-semibold text-gold hover:text-gold/90 sm:text-sm"
+        >
+          {t.more} →
+        </Link>
       </div>
     </div>
   );

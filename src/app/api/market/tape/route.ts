@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
-import { buildMarketTape } from "@/lib/market-tape";
+import { buildMarketSnapshot } from "@/lib/market-tape";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const items = await buildMarketTape();
+    const { items, crypto } = await buildMarketSnapshot();
     return NextResponse.json(
-      { items, updatedAt: new Date().toISOString() },
+      { items, crypto, updatedAt: new Date().toISOString() },
       {
         headers: {
           "Cache-Control": "public, s-maxage=90, stale-while-revalidate=300",

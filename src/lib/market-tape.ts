@@ -6,14 +6,62 @@ export type MarketTapeItem = {
   changePct: number | null;
 };
 
-const CRYPTO_IDS = [
-  { id: "bitcoin", label: "BTC" },
-  { id: "ethereum", label: "ETH" },
-  { id: "solana", label: "SOL" },
-  { id: "ripple", label: "XRP" },
-  { id: "binancecoin", label: "BNB" },
-  { id: "pi-network", label: "PI" },
+export const CRYPTO_ASSETS = [
+  {
+    id: "bitcoin",
+    symbol: "BTC",
+    nameEn: "Bitcoin",
+    nameFr: "Bitcoin",
+    color: "#F7931A",
+  },
+  {
+    id: "ethereum",
+    symbol: "ETH",
+    nameEn: "Ethereum",
+    nameFr: "Ethereum",
+    color: "#627EEA",
+  },
+  {
+    id: "solana",
+    symbol: "SOL",
+    nameEn: "Solana",
+    nameFr: "Solana",
+    color: "#9945FF",
+  },
+  {
+    id: "ripple",
+    symbol: "XRP",
+    nameEn: "XRP",
+    nameFr: "XRP",
+    color: "#23292F",
+  },
+  {
+    id: "binancecoin",
+    symbol: "BNB",
+    nameEn: "BNB",
+    nameFr: "BNB",
+    color: "#F3BA2F",
+  },
+  {
+    id: "pi-network",
+    symbol: "PI",
+    nameEn: "Pi Network",
+    nameFr: "Pi Network",
+    color: "#F4AF47",
+  },
 ] as const;
+
+export type CryptoMarketRow = {
+  id: string;
+  symbol: string;
+  nameEn: string;
+  nameFr: string;
+  color: string;
+  priceUsd: number | null;
+  change24h: number | null;
+};
+
+const CRYPTO_IDS = CRYPTO_ASSETS.map((c) => ({ id: c.id, label: c.symbol }));
 
 function fmtUsd(n: number, compact = false): string {
   if (!Number.isFinite(n)) return "—";
@@ -125,17 +173,56 @@ async function fetchFx(): Promise<MarketTapeItem[]> {
   });
 }
 
+export async function fetchCryptoRows(): Promise<CryptoMarketRow[]> {
+  const ids = CRYPTO_ASSETS.map((c) => c.id).join(",");
+  const url = `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`;
+  const res = await fetch(url, {
+    signal: AbortSignal.timeout(12_000),
+    next: { revalidate: 90 },
+  });
+  if (!res.ok) throw new Error(`coingecko ${res.status}`);
+  const json = (await res.json()) as Record<
+    string,
+    { usd?: number; usd_24h_change?: number }
+  >;
+  return CRYPTO_ASSETS.map((asset) => {
+    const row = json[asset.id];
+    return {
+      id: asset.id,
+      symbol: asset.symbol,
+      nameEn: asset.nameEn,
+      nameFr: asset.nameFr,
+      color: asset.color,
+      priceUsd: row?.usd != null && Number.isFinite(row.usd) ? row.usd : null,
+      change24h:
+        row?.usd_24h_change != null && Number.isFinite(row.usd_24h_change)
+          ? row.usd_24h_change
+          : null,
+    };
+  });
+}
+
+export type MarketSnapshot = {
+  items: MarketTapeItem[];
+  crypto: CryptoMarketRow[];
+};
+
 export async function buildMarketTape(): Promise<MarketTapeItem[]> {
-  const out: MarketTapeItem[] = [];
-  const settled = await Promise.allSettled([
-    fetchCrypto(),
-    fetchMetals(),
-    fetchFx(),
+  const snap = await buildMarketSnapshot();
+  return snap.items;
+}
+
+export async function buildMarketSnapshot(): Promise<MarketSnapshot> {
+  const [cryptoTape, metals, fx, cryptoRows] = await Promise.all([
+    fetchCrypto().catch(() => [] as MarketTapeItem[]),
+    fetchMetals().catch(() => [] as MarketTapeItem[]),
+    fetchFx().catch(() => [] as MarketTapeItem[]),
+    fetchCryptoRows().catch(() => [] as CryptoMarketRow[]),
   ]);
-  for (const r of settled) {
-    if (r.status === "fulfilled") out.push(...r.value);
-  }
-  return out;
+  return {
+    items: [...cryptoTape, ...metals, ...fx],
+    crypto: cryptoRows,
+  };
 }
 
 export async function fetchCryptoSparkline(
