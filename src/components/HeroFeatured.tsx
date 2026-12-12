@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { coverAlt } from "@/lib/articles";
+import { shouldUnoptimizeCoverSrc } from "@/lib/cover-image";
 import { formatExcerpt } from "@/lib/excerpt";
 import { formatDate, t, type Locale } from "@/lib/i18n";
 
@@ -46,7 +47,7 @@ export function HeroFeatured({
         quality={72}
         className="object-cover"
         sizes="100vw"
-        unoptimized={image.startsWith("https://upload.wikimedia.org/")}
+        unoptimized={shouldUnoptimizeCoverSrc(image)}
       />
       <div
         className="absolute inset-0"

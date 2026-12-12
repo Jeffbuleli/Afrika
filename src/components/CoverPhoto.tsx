@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { shouldUnoptimizeCoverSrc } from "@/lib/cover-image";
 
 type Props = {
   src: string;
@@ -22,9 +23,6 @@ export function CoverPhoto({
   sizes = "(max-width: 768px) 100vw, 50vw",
   fit = "contain",
 }: Props) {
-  // Wikimedia rate-limits Next.js image optimization (429).
-  const remoteWikimedia = src.startsWith("https://upload.wikimedia.org/");
-
   return (
     <div className={`relative overflow-hidden bg-ink/5 ${className}`}>
       <Image
@@ -35,7 +33,7 @@ export function CoverPhoto({
         fetchPriority={priority ? "high" : "auto"}
         quality={priority ? 65 : 60}
         sizes={sizes}
-        unoptimized={remoteWikimedia}
+        unoptimized={shouldUnoptimizeCoverSrc(src)}
         className={
           fit === "contain"
             ? "object-contain object-center"
