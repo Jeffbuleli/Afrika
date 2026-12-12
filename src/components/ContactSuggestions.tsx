@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ContactMarketPanel } from "@/components/ContactMarketPanel";
 import { t, type Locale } from "@/lib/i18n";
 
 export function ContactSuggestions({ locale }: { locale: Locale }) {
@@ -59,22 +60,22 @@ export function ContactSuggestions({ locale }: { locale: Locale }) {
       aria-labelledby="contact-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16">
-        <div className="max-w-2xl">
-          <h2
-            id="contact-heading"
-            className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-navy"
-          >
-            {copy.contactTitle}
-          </h2>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-ink-soft">
-            {copy.contactBody}
-          </p>
-        </div>
+        <div className="grid gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
+          <div className="md:col-span-5">
+            <h2
+              id="contact-heading"
+              className="text-2xl font-semibold tracking-[-0.03em] text-navy sm:text-3xl"
+            >
+              {copy.contactTitle}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
+              {copy.contactBody}
+            </p>
 
-        <form
-          onSubmit={(e) => void onSubmit(e)}
-          className="mt-8 grid max-w-2xl gap-4"
-        >
+            <form
+              onSubmit={(e) => void onSubmit(e)}
+              className="mt-8 grid gap-4"
+            >
           <div className="flex flex-wrap gap-2" role="group" aria-label={copy.contactKind}>
             <button
               type="button"
@@ -166,7 +167,13 @@ export function ContactSuggestions({ locale }: { locale: Locale }) {
               <p className="text-sm text-accent-deep">{error || copy.contactError}</p>
             ) : null}
           </div>
-        </form>
+            </form>
+          </div>
+
+          <div className="md:col-span-7">
+            <ContactMarketPanel locale={locale} />
+          </div>
+        </div>
       </div>
     </section>
   );

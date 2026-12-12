@@ -13,14 +13,14 @@ const COPY = {
   fr: {
     kicker: "Soutien éditorial",
     title: "Gratuit à lire — un don couvre serveurs et sécurité.",
-    body: "Mobile Money (RDC) ou stablecoins. Aucune influence sur la ligne éditoriale.",
+    body: "Stablecoins (USDT / USDC). Aucune influence sur la ligne éditoriale.",
     cta: "Soutenir",
     close: "Masquer pour cette visite",
   },
   en: {
     kicker: "Reader support",
     title: "Free to read — gifts help pay for hosting and security.",
-    body: "Mobile money (DRC) or stablecoins. No effect on editorial independence.",
+    body: "Stablecoins (USDT / USDC). No effect on editorial independence.",
     cta: "Support",
     close: "Hide for this visit",
   },

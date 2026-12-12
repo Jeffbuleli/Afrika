@@ -255,3 +255,29 @@ body {
 .ticker-track:hover {
   animation-play-state: paused;
 }
+
+@keyframes tape-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 768px) {
+  .tape-track {
+    animation: tape-scroll 110s linear infinite;
+  }
+
+  .tape-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .tape-track {
+    animation: none !important;
+  }
+}
