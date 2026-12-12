@@ -1,28 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import type { CryptoMarketRow, MarketTapeItem } from "@/lib/market-tape";
+import { marketIconUrl } from "@/lib/market-icons";
+import type { CryptoMarketRow } from "@/lib/market-tape";
 
 const COPY = {
-  fr: {
-    live: "En direct",
-    crypto: "Marchés crypto",
-    macro: "Matières & devises",
-  },
-  en: {
-    live: "Live",
-    crypto: "Crypto markets",
-    macro: "Commodities & FX",
-  },
+  fr: { live: "En direct", crypto: "Marchés crypto" },
+  en: { live: "Live", crypto: "Crypto markets" },
 } as const;
 
-const POLL_MS = 90_000;
-const FLIP_MS = 60_000;
-
-function groupItems(items: MarketTapeItem[], group: MarketTapeItem["group"]) {
-  return items.filter((i) => i.group === group);
-}
+const POLL_MS = 60_000;
 
 function ChangePill({ pct }: { pct: number | null }) {
   if (pct == null || !Number.isFinite(pct)) {
@@ -42,22 +31,6 @@ function ChangePill({ pct }: { pct: number | null }) {
   );
 }
 
-function CoinDot({
-  row,
-}: {
-  row: Pick<CryptoMarketRow, "symbol" | "color">;
-}) {
-  return (
-    <span
-      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[0.6rem] font-bold text-white"
-      style={{ backgroundColor: row.color }}
-      aria-hidden
-    >
-      {row.symbol.slice(0, 1)}
-    </span>
-  );
-}
-
 function fmtPrice(n: number): string {
   if (n >= 1000) {
     return `$${n.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
@@ -66,66 +39,35 @@ function fmtPrice(n: number): string {
   return `$${n.toFixed(4)}`;
 }
 
-function CryptoStrip({ rows }: { rows: CryptoMarketRow[] }) {
-  const show = rows.filter((r) => r.priceUsd != null).slice(0, 6);
-  if (!show.length) return null;
+function CryptoIcon({ symbol }: { symbol: string }) {
+  const src = marketIconUrl(`${symbol}USDT`) ?? marketIconUrl(symbol);
+  if (!src) {
+    return (
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-[0.6rem] font-bold text-paper">
+        {symbol.slice(0, 1)}
+      </span>
+    );
+  }
   return (
-    <div className="flex min-w-0 flex-1 items-stretch divide-x divide-line overflow-x-auto">
-      {show.map((row) => (
-        <div
-          key={row.id}
-          className="flex min-w-[9.5rem] flex-1 items-center gap-2.5 px-3 py-2 sm:min-w-0 sm:px-5 sm:py-2.5"
-        >
-          <CoinDot row={row} />
-          <div className="min-w-0 text-left">
-            <p className="text-xs font-bold text-navy">{row.symbol}</p>
-            <p className="truncate text-sm font-semibold tabular-nums text-ink">
-              {row.priceUsd != null ? fmtPrice(row.priceUsd) : "—"}
-            </p>
-          </div>
-          <ChangePill pct={row.change24h} />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function MacroStrip({ items }: { items: MarketTapeItem[] }) {
-  if (!items.length) return null;
-  return (
-    <div className="flex min-w-0 flex-1 items-stretch divide-x divide-line overflow-x-auto">
-      {items.map((item) => (
-        <div
-          key={item.id}
-          className="flex min-w-[10rem] flex-1 flex-col justify-center px-3 py-2 sm:px-5 sm:py-2.5"
-        >
-          <p className="text-[0.65rem] font-bold uppercase tracking-[0.12em] text-navy">
-            {item.label}
-          </p>
-          <p className="truncate text-sm font-medium tabular-nums text-ink">
-            {item.price}
-          </p>
-          <ChangePill pct={item.changePct} />
-        </div>
-      ))}
-    </div>
+    <Image
+      src={src}
+      alt=""
+      width={28}
+      height={28}
+      className="h-7 w-7 shrink-0 rounded-full"
+      unoptimized
+    />
   );
 }
 
 export function MarketTape({ locale }: { locale: Locale }) {
   const t = COPY[locale];
-  const [items, setItems] = useState<MarketTapeItem[]>([]);
   const [crypto, setCrypto] = useState<CryptoMarketRow[]>([]);
-  const [mode, setMode] = useState<"crypto" | "macro">("crypto");
 
   const pull = useCallback(async () => {
     try {
       const res = await fetch("/api/market/tape", { cache: "no-store" });
-      const json = (await res.json()) as {
-        items?: MarketTapeItem[];
-        crypto?: CryptoMarketRow[];
-      };
-      if (res.ok && Array.isArray(json.items)) setItems(json.items);
+      const json = (await res.json()) as { crypto?: CryptoMarketRow[] };
       if (res.ok && Array.isArray(json.crypto) && json.crypto.length) {
         setCrypto(json.crypto);
       }
@@ -140,21 +82,8 @@ export function MarketTape({ locale }: { locale: Locale }) {
     return () => window.clearInterval(id);
   }, [pull]);
 
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setMode((m) => (m === "crypto" ? "macro" : "crypto"));
-    }, FLIP_MS);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const macroItems = [
-    ...groupItems(items, "commodity"),
-    ...groupItems(items, "fx"),
-  ];
-
-  if (!crypto.length && !macroItems.length) return null;
-
-  const heading = mode === "crypto" ? t.crypto : t.macro;
+  const show = crypto.filter((r) => r.priceUsd != null);
+  if (!show.length) return null;
 
   return (
     <div className="px-4 pb-2 pt-2 sm:px-6">
@@ -165,31 +94,26 @@ export function MarketTape({ locale }: { locale: Locale }) {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
           </span>
           <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-navy sm:text-xs">
-            {heading}
+            {t.crypto}
           </p>
           <span className="ml-auto text-[0.6rem] text-ink-soft">{t.live}</span>
         </div>
-        <div className="relative min-h-[3.25rem]">
-          <div
-            className={`transition-opacity duration-500 ${
-              mode === "crypto"
-                ? "opacity-100"
-                : "pointer-events-none absolute inset-0 opacity-0"
-            }`}
-            aria-hidden={mode !== "crypto"}
-          >
-            <CryptoStrip rows={crypto} />
-          </div>
-          <div
-            className={`transition-opacity duration-500 ${
-              mode === "macro"
-                ? "opacity-100"
-                : "pointer-events-none absolute inset-0 opacity-0"
-            }`}
-            aria-hidden={mode !== "macro"}
-          >
-            <MacroStrip items={macroItems} />
-          </div>
+        <div className="flex min-w-0 items-stretch divide-x divide-line overflow-x-auto">
+          {show.map((row) => (
+            <div
+              key={row.id}
+              className="flex min-w-[9.5rem] flex-1 items-center gap-2.5 px-3 py-2.5 sm:min-w-0 sm:px-5"
+            >
+              <CryptoIcon symbol={row.symbol} />
+              <div className="min-w-0 text-left">
+                <p className="text-xs font-bold text-navy">{row.symbol}</p>
+                <p className="truncate text-sm font-semibold tabular-nums text-ink">
+                  {row.priceUsd != null ? fmtPrice(row.priceUsd) : "—"}
+                </p>
+              </div>
+              <ChangePill pct={row.change24h} />
+            </div>
+          ))}
         </div>
       </div>
     </div>

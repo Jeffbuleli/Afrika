@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ContactMarketPanel } from "@/components/ContactMarketPanel";
+import { CryptoMarketsTable } from "@/components/CryptoMarketsTable";
 import { t, type Locale } from "@/lib/i18n";
 
 export function ContactSuggestions({ locale }: { locale: Locale }) {
@@ -171,7 +171,7 @@ export function ContactSuggestions({ locale }: { locale: Locale }) {
           </div>
 
           <div className="md:col-span-7">
-            <ContactMarketPanel locale={locale} />
+            <CryptoMarketsTable locale={locale} />
           </div>
         </div>
       </div>

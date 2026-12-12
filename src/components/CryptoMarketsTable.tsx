@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
+import { marketIconUrl } from "@/lib/market-icons";
 import type { CryptoMarketRow } from "@/lib/market-tape";
 
 const COPY = {
@@ -72,11 +74,8 @@ export function CryptoMarketsTable({ locale }: { locale: Locale }) {
   if (!rows.length) return null;
 
   return (
-    <section
-      className="border-b border-line bg-paper px-4 pb-6 pt-2 sm:px-6"
-      aria-labelledby="crypto-table-heading"
-    >
-      <div className="mx-auto max-w-6xl">
+    <section aria-labelledby="crypto-table-heading" className="h-full">
+      <div>
         <h2
           id="crypto-table-heading"
           className="text-sm font-semibold tracking-[-0.02em] text-navy sm:text-base"
@@ -106,13 +105,28 @@ export function CryptoMarketsTable({ locale }: { locale: Locale }) {
                   >
                     <td className="px-3 py-3 sm:px-4">
                       <div className="flex items-center gap-2.5">
-                        <span
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[0.65rem] font-bold text-white"
-                          style={{ backgroundColor: row.color }}
-                          aria-hidden
-                        >
-                          {row.symbol.slice(0, 2)}
-                        </span>
+                        {(() => {
+                          const src =
+                            marketIconUrl(`${row.symbol}USDT`) ??
+                            marketIconUrl(row.symbol);
+                          return src ? (
+                            <Image
+                              src={src}
+                              alt=""
+                              width={32}
+                              height={32}
+                              className="h-8 w-8 shrink-0 rounded-full"
+                              unoptimized
+                            />
+                          ) : (
+                            <span
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-[0.65rem] font-bold text-paper"
+                              aria-hidden
+                            >
+                              {row.symbol.slice(0, 2)}
+                            </span>
+                          );
+                        })()}
                         <span>
                           <span className="font-semibold text-navy">
                             {row.symbol}
