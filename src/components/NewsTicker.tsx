@@ -11,7 +11,6 @@ export type TickerItem = {
 };
 
 const TREND_POLL_MS = 5 * 60_000;
-const ROTATE_MS = 8_000;
 
 const COPY = {
   fr: { label: "Tendances", more: "Lire plus" },
@@ -28,11 +27,9 @@ export function NewsTicker({
   const t = COPY[locale];
   const [top, setTop] = useState(0);
   const [items, setItems] = useState<TickerItem[]>(fallbackItems);
-  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     setItems(fallbackItems);
-    setIndex(0);
   }, [fallbackItems]);
 
   useEffect(() => {
@@ -65,7 +62,6 @@ export function NewsTicker({
           json.items.length >= 3
         ) {
           setItems(json.items);
-          setIndex(0);
         }
       } catch {
         /* keep */
@@ -79,40 +75,43 @@ export function NewsTicker({
     };
   }, [locale]);
 
-  useEffect(() => {
-    if (items.length < 2) return;
-    const id = window.setInterval(() => {
-      setIndex((i) => (i + 1) % items.length);
-    }, ROTATE_MS);
-    return () => window.clearInterval(id);
-  }, [items.length]);
-
   if (!items.length) return null;
 
-  const current = items[index] ?? items[0];
-  const href = `/${locale}/article/${current.slug}`;
+  const loop = [...items, ...items];
+  const moreHref = `/${locale}/article/${items[0].slug}`;
 
   return (
-    <div
-      className="sticky z-30 px-4 pt-3 sm:px-6"
-      style={{ top }}
-    >
-      <div className="mx-auto flex max-w-6xl items-center gap-3 rounded-md bg-[#141c28] px-3 py-2.5 text-paper shadow-[0_8px_24px_rgba(0,0,0,0.18)] sm:gap-4 sm:px-4 sm:py-3">
-        <span className="shrink-0 rounded-sm bg-accent-deep px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-paper sm:px-3 sm:text-[0.7rem]">
-          {t.label}
-        </span>
-        <span className="hidden h-5 w-px shrink-0 bg-paper/20 sm:block" aria-hidden />
+    <div className="sticky z-30 px-4 pt-3 sm:px-6" style={{ top }}>
+      <div className="mx-auto flex max-w-6xl items-stretch gap-2 overflow-hidden rounded-md bg-[#141c28] text-paper shadow-[0_8px_24px_rgba(0,0,0,0.18)] sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 px-3 py-2.5 sm:px-4 sm:py-3">
+          <span className="rounded-sm bg-accent-deep px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-paper sm:text-[0.7rem]">
+            {t.label}
+          </span>
+        </div>
+        <span
+          className="my-3 w-px shrink-0 bg-paper/20 sm:my-3.5"
+          aria-hidden
+        />
+        <div className="min-w-0 flex-1 overflow-hidden py-2.5 sm:py-3">
+          <div className="ticker-track flex items-center gap-8">
+            {loop.map((item, i) => (
+              <Link
+                key={`${item.slug}-${i}`}
+                href={`/${locale}/article/${item.slug}`}
+                className="shrink-0 whitespace-nowrap text-sm text-paper/95 transition-opacity hover:text-paper sm:text-[0.95rem]"
+              >
+                <span className="sr-only">{item.categoryLabel}: </span>
+                {item.title}
+                <span className="mx-4 text-paper/35" aria-hidden>
+                  |
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
         <Link
-          href={href}
-          className="min-w-0 flex-1 truncate text-sm text-paper/95 transition-opacity hover:text-paper sm:text-[0.95rem]"
-          key={current.slug}
-        >
-          <span className="sr-only">{current.categoryLabel}: </span>
-          {current.title}
-        </Link>
-        <Link
-          href={href}
-          className="shrink-0 text-xs font-semibold text-gold hover:text-gold/90 sm:text-sm"
+          href={moreHref}
+          className="flex shrink-0 items-center self-center px-3 text-xs font-semibold text-gold hover:text-gold/90 sm:px-4 sm:text-sm"
         >
           {t.more} →
         </Link>

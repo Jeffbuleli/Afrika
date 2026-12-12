@@ -265,13 +265,18 @@ body {
   }
 }
 
+.tape-track {
+  width: max-content;
+  animation: tape-scroll 75s linear infinite;
+}
+
+.tape-track:hover {
+  animation-play-state: paused;
+}
+
 @media (min-width: 768px) {
   .tape-track {
-    animation: tape-scroll 110s linear infinite;
-  }
-
-  .tape-track:hover {
-    animation-play-state: paused;
+    animation-duration: 90s;
   }
 }
 

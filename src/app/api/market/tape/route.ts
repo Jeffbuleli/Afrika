@@ -10,7 +10,7 @@ export async function GET() {
       { items, crypto, updatedAt: new Date().toISOString() },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=90, stale-while-revalidate=300",
+          "Cache-Control": "public, s-maxage=5, stale-while-revalidate=30",
         },
       },
     );

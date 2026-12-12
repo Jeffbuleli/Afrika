@@ -11,20 +11,21 @@ const COPY = {
   en: { live: "Live", crypto: "Crypto markets" },
 } as const;
 
-const POLL_MS = 60_000;
+/** Refresh spot prices often so the tape feels live. */
+const POLL_MS = 5_000;
 
 function ChangePill({ pct }: { pct: number | null }) {
   if (pct == null || !Number.isFinite(pct)) {
-    return <span className="text-xs text-ink-soft">—</span>;
+    return <span className="text-[0.7rem] text-ink-soft">—</span>;
   }
   const up = pct >= 0;
   return (
     <span
-      className={`inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums ${
+      className={`inline-flex shrink-0 items-center gap-0.5 text-[0.7rem] font-semibold tabular-nums sm:text-xs ${
         up ? "text-emerald-600" : "text-rose-600"
       }`}
     >
-      <span aria-hidden>{up ? "↑" : "↓"}</span>
+      <span aria-hidden>{up ? "▲" : "▼"}</span>
       {up ? "+" : ""}
       {pct.toFixed(2)}%
     </span>
@@ -32,6 +33,9 @@ function ChangePill({ pct }: { pct: number | null }) {
 }
 
 function fmtPrice(n: number): string {
+  if (n >= 10_000) {
+    return `$${n.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+  }
   if (n >= 1000) {
     return `$${n.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
   }
@@ -43,7 +47,7 @@ function CryptoIcon({ symbol }: { symbol: string }) {
   const src = marketIconUrl(`${symbol}USDT`) ?? marketIconUrl(symbol);
   if (!src) {
     return (
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-[0.6rem] font-bold text-paper">
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy text-[0.55rem] font-bold text-paper sm:h-7 sm:w-7">
         {symbol.slice(0, 1)}
       </span>
     );
@@ -54,9 +58,24 @@ function CryptoIcon({ symbol }: { symbol: string }) {
       alt=""
       width={28}
       height={28}
-      className="h-7 w-7 shrink-0 rounded-full"
+      className="h-6 w-6 shrink-0 rounded-full sm:h-7 sm:w-7"
       unoptimized
     />
+  );
+}
+
+function CryptoTapeCell({ row }: { row: CryptoMarketRow }) {
+  return (
+    <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap px-4 sm:gap-2 sm:px-5">
+      <CryptoIcon symbol={row.symbol} />
+      <span className="text-[0.7rem] font-bold text-navy sm:text-xs">
+        {row.symbol}
+      </span>
+      <span className="text-[0.7rem] font-semibold tabular-nums text-ink sm:text-sm">
+        {row.priceUsd != null ? fmtPrice(row.priceUsd) : "—"}
+      </span>
+      <ChangePill pct={row.change24h} />
+    </div>
   );
 }
 
@@ -85,6 +104,8 @@ export function MarketTape({ locale }: { locale: Locale }) {
   const show = crypto.filter((r) => r.priceUsd != null);
   if (!show.length) return null;
 
+  const loop = [...show, ...show];
+
   return (
     <div className="px-4 pb-2 pt-2 sm:px-6">
       <div className="mx-auto max-w-6xl overflow-hidden rounded-md border border-line bg-paper shadow-[0_4px_20px_rgba(26,43,72,0.06)]">
@@ -98,22 +119,12 @@ export function MarketTape({ locale }: { locale: Locale }) {
           </p>
           <span className="ml-auto text-[0.6rem] text-ink-soft">{t.live}</span>
         </div>
-        <div className="flex min-w-0 items-stretch divide-x divide-line overflow-x-auto">
-          {show.map((row) => (
-            <div
-              key={row.id}
-              className="flex min-w-[9.5rem] flex-1 items-center gap-2.5 px-3 py-2.5 sm:min-w-0 sm:px-5"
-            >
-              <CryptoIcon symbol={row.symbol} />
-              <div className="min-w-0 text-left">
-                <p className="text-xs font-bold text-navy">{row.symbol}</p>
-                <p className="truncate text-sm font-semibold tabular-nums text-ink">
-                  {row.priceUsd != null ? fmtPrice(row.priceUsd) : "—"}
-                </p>
-              </div>
-              <ChangePill pct={row.change24h} />
-            </div>
-          ))}
+        <div className="relative overflow-hidden py-2.5">
+          <div className="tape-track flex items-center divide-x divide-line/80">
+            {loop.map((row, i) => (
+              <CryptoTapeCell key={`${row.id}-${i}`} row={row} />
+            ))}
+          </div>
         </div>
       </div>
     </div>

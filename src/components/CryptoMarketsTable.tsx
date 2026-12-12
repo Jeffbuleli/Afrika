@@ -12,14 +12,14 @@ const COPY = {
     asset: "Actif",
     price: "Prix (USD)",
     chg: "24 h",
-    hint: "Données indicatives (CoinGecko). Pas un conseil financier.",
+    hint: "DYOR — faites vos propres recherches.",
   },
   en: {
     title: "Crypto — 24h change",
     asset: "Asset",
     price: "Price (USD)",
     chg: "24h",
-    hint: "Indicative data (CoinGecko). Not financial advice.",
+    hint: "DYOR — do your own research.",
   },
 } as const;
 
