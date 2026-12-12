@@ -91,11 +91,7 @@ export function MarketTape({ locale }: { locale: Locale }) {
       aria-label={t.title}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex items-center gap-2 border-b border-line/60 py-2 md:gap-3">
-          <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-navy md:hidden">
-            {t.title}
-          </span>
-        <div className="hidden items-center gap-3 md:flex md:flex-1">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line/60 py-2">
           <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-navy">
             {t.title}
           </span>
