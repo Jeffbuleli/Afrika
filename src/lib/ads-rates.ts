@@ -2,6 +2,7 @@ export type AdDuration = "7" | "30" | "90";
 
 export type AdOffer = {
   id: string;
+  codes: string[];
   placementFr: string;
   placementEn: string;
   formatFr: string;
@@ -13,6 +14,7 @@ export type AdOffer = {
 export const AD_OFFERS: AdOffer[] = [
   {
     id: "home-leaderboard",
+    codes: ["Ads001"],
     placementFr: "Accueil · bandeau",
     placementEn: "Homepage · leaderboard",
     formatFr: "728 × 90 · responsive",
@@ -21,6 +23,7 @@ export const AD_OFFERS: AdOffer[] = [
   },
   {
     id: "home-rectangle",
+    codes: ["Ads002", "Ads003"],
     placementFr: "Accueil · rectangle",
     placementEn: "Homepage · rectangle",
     formatFr: "300 × 250",
@@ -29,6 +32,7 @@ export const AD_OFFERS: AdOffer[] = [
   },
   {
     id: "home-rail",
+    codes: ["Ads004"],
     placementFr: "Accueil · rectangle colonne une",
     placementEn: "Homepage · top stories rail",
     formatFr: "300 × 250",
@@ -37,6 +41,7 @@ export const AD_OFFERS: AdOffer[] = [
   },
   {
     id: "home-mid",
+    codes: ["Ads005"],
     placementFr: "Accueil · bandeau après les dernières",
     placementEn: "Homepage · leaderboard after latest",
     formatFr: "728 × 90 · responsive",
@@ -45,6 +50,7 @@ export const AD_OFFERS: AdOffer[] = [
   },
   {
     id: "home-feed",
+    codes: ["Ads006", "Ads007"],
     placementFr: "Accueil · bandeau entre rubriques",
     placementEn: "Homepage · in-feed leaderboard",
     formatFr: "728 × 90 · deux emplacements",
@@ -53,6 +59,7 @@ export const AD_OFFERS: AdOffer[] = [
   },
   {
     id: "home-bottom",
+    codes: ["Ads008"],
     placementFr: "Accueil · bandeau avant contact",
     placementEn: "Homepage · leaderboard before contact",
     formatFr: "728 × 90 · responsive",
@@ -61,6 +68,7 @@ export const AD_OFFERS: AdOffer[] = [
   },
   {
     id: "article-rail",
+    codes: ["Ads009", "Ads010", "Ads011", "Ads012"],
     placementFr: "Article · un rail",
     placementEn: "Article · one rail",
     formatFr: "160 × 600 · selon la page",
@@ -69,6 +77,7 @@ export const AD_OFFERS: AdOffer[] = [
   },
   {
     id: "article-inline",
+    codes: ["Ads013", "Ads014"],
     placementFr: "Article · rectangle bas",
     placementEn: "Article · bottom rectangle",
     formatFr: "300 × 250 · mobile et tablette",
@@ -77,6 +86,7 @@ export const AD_OFFERS: AdOffer[] = [
   },
   {
     id: "article-pack",
+    codes: ["Ads009", "Ads010", "Ads011", "Ads012"],
     placementFr: "Article · pack 4 rails",
     placementEn: "Article · 4-rail pack",
     formatFr: "Rotation gauche / droite",

@@ -128,6 +128,30 @@ export function ensureAdsSchema() {
       page_views INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY (day, slot)
     );
+    CREATE TABLE IF NOT EXISTS ad_inquiries (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      reference TEXT NOT NULL UNIQUE,
+      company TEXT NOT NULL,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT,
+      zones TEXT NOT NULL,
+      duration TEXT NOT NULL,
+      start_date TEXT,
+      destination_url TEXT,
+      message TEXT,
+      locale TEXT,
+      ip TEXT,
+      user_agent TEXT,
+      staff_email_status TEXT,
+      user_email_status TEXT,
+      status TEXT NOT NULL DEFAULT 'new',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE INDEX IF NOT EXISTS ad_inquiries_created_idx
+      ON ad_inquiries (created_at DESC);
+    CREATE INDEX IF NOT EXISTS ad_inquiries_status_idx
+      ON ad_inquiries (status);
   `);
   schemaReady = true;
 }

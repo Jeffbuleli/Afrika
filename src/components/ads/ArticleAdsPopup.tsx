@@ -9,7 +9,7 @@ export const ADS_POPUP_EVENT = "ai-ads-popup";
 
 const COPY = {
   fr: {
-    kicker: "Publicité",
+    kicker: "Publicité · Ads015",
     title: "Faites connaître votre activité à nos lecteurs",
     body: "Africa Insight est lu par des milliers de lecteurs. Présentez votre entreprise dans un espace clairement identifié, distinct de la rédaction.",
     later: "Plus tard",
@@ -17,7 +17,7 @@ const COPY = {
     close: "Fermer",
   },
   en: {
-    kicker: "Advertising",
+    kicker: "Advertisement · Ads015",
     title: "Present your business to our readers",
     body: "Africa Insight is read by thousands of readers. Place your organisation in a clearly labelled space, kept separate from the newsroom.",
     later: "Later",
@@ -133,7 +133,7 @@ export function ArticleAdsPopup({ locale }: { locale: Locale }) {
             </button>
             <Link
               ref={moreRef}
-              href={`/${locale}/ads`}
+              href={`/${locale}/ads?zone=Ads015#book`}
               onClick={() =>
                 trackAdEvent({
                   event: "popup_cta",

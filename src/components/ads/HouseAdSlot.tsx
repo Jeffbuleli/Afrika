@@ -2,20 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { AdSlotId } from "@/lib/ads-slots";
+import { adSlotCode, type AdSlotId } from "@/lib/ads-slots";
 import { trackAdEvent } from "@/lib/ads-track-client";
 import type { Locale } from "@/lib/i18n";
 
 const COPY = {
   fr: {
     kicker: "Publicité",
-    ads: "Ads",
     example: "exemple",
     cta: "Réserver cet espace",
   },
   en: {
     kicker: "Advertisement",
-    ads: "Ads",
     example: "example",
     cta: "Book this space",
   },
@@ -35,6 +33,7 @@ export function HouseAdSlot({
   tall?: boolean;
 }) {
   const t = COPY[locale];
+  const code = adSlotCode(slot);
   const ref = useRef<HTMLAnchorElement>(null);
   const seen = useRef(false);
   const [size, setSize] = useState<string>(hint || "");
@@ -74,14 +73,14 @@ export function HouseAdSlot({
   return (
     <Link
       ref={ref}
-      href={`/${locale}/ads`}
+      href={`/${locale}/ads${code ? `?zone=${code}` : ""}#book`}
       onClick={() => trackAdEvent({ event: "click", slot, locale })}
       className={`group flex flex-col items-center justify-center border border-dashed border-line bg-paper-deep/40 px-3 text-center transition-colors hover:border-navy/40 hover:bg-paper-deep/70 ${
         tall ? "min-h-[12.5rem] lg:min-h-[15.5rem] xl:min-h-[17.5rem]" : "min-h-[5.5rem]"
       } ${className}`}
     >
       <span className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-ink-soft">
-        {t.kicker} · {t.ads}
+        {t.kicker} · {code || "Ads"}
       </span>
       <span className="mt-1 font-mono text-[0.7rem] text-navy">
         {size || hint || "—"}{" "}

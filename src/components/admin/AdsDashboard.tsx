@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AD_OFFERS } from "@/lib/ads-rates";
 import type { AdsEventRow, AdsReport } from "@/lib/ads-analytics";
+import type { AdInquiryRow } from "@/lib/ads-inquiry";
 import { AD_SLOT_LABELS, type AdSlotId } from "@/lib/ads-slots";
 
 const PAGE_SIZES = [20, 40, 50] as const;
@@ -35,7 +36,8 @@ function eventLabel(event: string) {
 
 function slotLabel(slot: string) {
   const known = AD_SLOT_LABELS[slot as AdSlotId];
-  return known ? known.fr : slot;
+  if (!known) return slot;
+  return known.code ? `${known.code} · ${known.fr}` : known.fr;
 }
 
 function StatTile({
@@ -132,22 +134,47 @@ export function AdsDashboard() {
   const [updatedAt, setUpdatedAt] = useState("");
   const [pageSize, setPageSize] = useState<PageSize>(20);
   const [page, setPage] = useState(0);
+  const [inquiries, setInquiries] = useState<AdInquiryRow[]>([]);
 
   const load = useCallback(async () => {
     try {
-      const res = await fetch("/api/admin/ads", { cache: "no-store" });
+      const [res, inquiryRes] = await Promise.all([
+        fetch("/api/admin/ads", { cache: "no-store" }),
+        fetch("/api/admin/ads/inquiries", { cache: "no-store" }),
+      ]);
       if (!res.ok) {
         setError("Impossible de charger le rapport publicitaire.");
         return;
       }
       const json = (await res.json()) as AdsReport;
       setReport(json);
+      if (inquiryRes.ok) {
+        const inquiryJson = (await inquiryRes.json()) as {
+          inquiries?: AdInquiryRow[];
+        };
+        setInquiries(inquiryJson.inquiries || []);
+      }
       setUpdatedAt(new Date().toLocaleTimeString("fr-FR"));
       setError("");
     } catch {
       setError("Erreur réseau.");
     }
   }, []);
+
+  async function setInquiryStatus(
+    id: number,
+    status: AdInquiryRow["status"],
+  ) {
+    const res = await fetch("/api/admin/ads/inquiries", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status }),
+    });
+    if (!res.ok) return;
+    setInquiries((current) =>
+      current.map((row) => (row.id === id ? { ...row, status } : row)),
+    );
+  }
 
   useEffect(() => {
     void load();
@@ -186,6 +213,81 @@ export function AdsDashboard() {
       </div>
 
       {error ? <p className="mt-4 text-sm text-red-700">{error}</p> : null}
+
+      <section className="mt-8">
+        <h2 className="text-sm font-semibold text-ink">Demandes de réservation</h2>
+        <p className="mt-1 text-xs text-ink-soft">
+          Copies des formulaires /ads. Les notifications partent vers
+          info@africa-insight.org et hi@mcbuleli.org.
+        </p>
+        <div className="mt-4 overflow-x-auto border border-line">
+          <table className="min-w-[48rem] w-full text-left text-sm">
+            <thead className="bg-paper-deep text-xs uppercase tracking-[0.08em] text-ink-soft">
+              <tr>
+                <th className="px-3 py-2">Quand</th>
+                <th className="px-3 py-2">Réf.</th>
+                <th className="px-3 py-2">Société</th>
+                <th className="px-3 py-2">Zones</th>
+                <th className="px-3 py-2">Durée</th>
+                <th className="px-3 py-2">Email</th>
+                <th className="px-3 py-2">Statut</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {inquiries.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="px-3 py-8 text-ink-soft">
+                    Aucune demande pour l’instant.
+                  </td>
+                </tr>
+              ) : (
+                inquiries.map((row) => (
+                  <tr key={row.id} className="align-top hover:bg-paper-deep/40">
+                    <td className="whitespace-nowrap px-3 py-2 text-xs">
+                      {formatWhen(row.createdAt)}
+                    </td>
+                    <td className="px-3 py-2 font-mono text-xs">{row.reference}</td>
+                    <td className="px-3 py-2">
+                      <p className="font-medium">{row.company}</p>
+                      <p className="text-xs text-ink-soft">{row.name}</p>
+                    </td>
+                    <td className="px-3 py-2 font-mono text-xs">
+                      {row.zones.join(", ")}
+                    </td>
+                    <td className="px-3 py-2">{row.duration} j</td>
+                    <td className="px-3 py-2 text-xs">
+                      <a href={`mailto:${row.email}`} className="text-navy hover:underline">
+                        {row.email}
+                      </a>
+                      <p className="mt-1 text-ink-soft">
+                        user {row.userEmailStatus || "—"} · staff{" "}
+                        {row.staffEmailStatus || "—"}
+                      </p>
+                    </td>
+                    <td className="px-3 py-2">
+                      <select
+                        value={row.status}
+                        onChange={(event) =>
+                          void setInquiryStatus(
+                            row.id,
+                            event.target.value as AdInquiryRow["status"],
+                          )
+                        }
+                        className="border border-line bg-paper px-2 py-1 text-xs"
+                      >
+                        <option value="new">Nouveau</option>
+                        <option value="read">Lu</option>
+                        <option value="archived">Archivé</option>
+                        <option value="spam">Spam</option>
+                      </select>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       {report ? (
         <>
@@ -246,7 +348,10 @@ export function AdsDashboard() {
                         : "—";
                     return (
                       <tr key={row.slot} className="hover:bg-paper-deep/40">
-                        <td className="px-3 py-2 font-medium">{meta.fr}</td>
+                        <td className="px-3 py-2 font-medium">
+                          {meta.code ? `${meta.code} · ` : ""}
+                          {meta.fr}
+                        </td>
                         <td className="px-3 py-2 font-mono text-xs text-ink-soft">
                           {meta.format}
                         </td>

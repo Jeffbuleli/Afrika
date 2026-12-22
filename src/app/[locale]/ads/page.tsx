@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AdsBookingForm } from "@/components/ads/AdsBookingForm";
 import { AdsPageBeacon } from "@/components/ads/AdsPageBeacon";
 import { CryptoRailCard } from "@/components/support/CryptoRailCard";
 import { AD_DURATIONS, AD_OFFERS } from "@/lib/ads-rates";
+import { isAdZoneCode } from "@/lib/ads-slots";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { pageAlternates } from "@/lib/seo";
 import { cryptoRails } from "@/lib/support-config";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ zone?: string }>;
+};
 
 const TEXT = {
   fr: {
@@ -17,7 +22,7 @@ const TEXT = {
     lead: "Espaces directs sur Africa Insight. Formats IAB, tarifs forfaitaires en USDT, publicité toujours séparée de la rédaction.",
     placements: "Emplacements",
     placementsLead:
-      "Les dimensions affichées sur le site sont celles de l’espace réel. Les chiffres ci-dessous suivent les formats IAB, adaptés à la page.",
+      "Chaque zone porte un identifiant visible, par exemple Publicité · Ads001. Les dimensions affichées sur le site sont celles de l’espace réel. Les chiffres ci-dessous suivent les formats IAB, adaptés à la page.",
     rates: "Tarifs",
     ratesLead:
       "Prix abordables pour une régie directe, en USDT. 1 USDT = 1 USD. Forfait, sans engagement de clics ni d’impressions.",
@@ -30,8 +35,8 @@ const TEXT = {
     conditions: "Conditions",
     contact: "Réserver",
     contactLead:
-      "Écrivez à info@africa-insight.org avec la société, l’emplacement, les dates et l’URL de destination.",
-    mail: "Écrire à la régie",
+      "Indiquez la société, les zones Ads, la durée et l’URL. La régie reçoit la demande et vous recevez une confirmation.",
+    mail: "Envoyer la demande",
     back: "Accueil",
   },
   en: {
@@ -40,7 +45,7 @@ const TEXT = {
     lead: "Direct placements on Africa Insight. IAB formats, flat USDT rates, advertising kept separate from the newsroom.",
     placements: "Placements",
     placementsLead:
-      "Sizes shown on the site are the live slot. The figures below follow IAB formats, adapted to the page.",
+      "Each zone carries a visible id, for example Advertisement · Ads001. Sizes shown on the site are the live slot. The figures below follow IAB formats, adapted to the page.",
     rates: "Rates",
     ratesLead:
       "Affordable direct-sold rates, in USDT. 1 USDT = 1 USD. Flat fee, with no promised clicks or impressions.",
@@ -53,22 +58,22 @@ const TEXT = {
     conditions: "Terms",
     contact: "Book",
     contactLead:
-      "Email info@africa-insight.org with the company, placement, dates, and destination URL.",
-    mail: "Email advertising",
+      "Enter the company, Ads zone ids, duration, and URL. Advertising receives the request and you get a confirmation.",
+    mail: "Send request",
     back: "Home",
   },
 } as const;
 
 const STEPS = {
   fr: [
-    "Choisissez l’emplacement et la durée, puis écrivez à la régie.",
+    "Repérez le code de zone sur le site, par exemple Ads001, puis envoyez le formulaire.",
     "Nous confirmons la disponibilité, le prix et les dates par email.",
     "Envoyez la création et l’URL au moins 3 jours ouvrés avant le début.",
     "Après validation, réglez le montant exact en USDT sur le réseau indiqué.",
     "La bannière est en ligne sous 2 jours ouvrés après paiement et création validée.",
   ],
   en: [
-    "Choose the placement and duration, then email advertising.",
+    "Note the zone code on the site, for example Ads001, then send the form.",
     "We confirm availability, price, and dates by email.",
     "Send the creative and URL at least 3 business days before the start date.",
     "After approval, pay the exact USDT amount on the named network.",
@@ -124,12 +129,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function AdsPage({ params }: Props) {
+export default async function AdsPage({ params, searchParams }: Props) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const text = TEXT[locale];
   const rails = cryptoRails().filter((rail) => rail.asset === "USDT");
+  const zoneRaw = (await searchParams).zone?.trim() || "";
+  const initialZone = isAdZoneCode(zoneRaw) ? zoneRaw : null;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:py-14">
@@ -154,7 +161,10 @@ export default async function AdsPage({ params }: Props) {
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {AD_OFFERS.map((offer) => (
             <article key={offer.id} className="border border-line bg-paper px-4 py-4">
-              <p className="text-sm font-semibold text-navy">
+              <p className="font-mono text-[0.7rem] font-semibold tracking-[0.08em] text-accent-deep">
+                {offer.codes.join(" · ")}
+              </p>
+              <p className="mt-1 text-sm font-semibold text-navy">
                 {locale === "fr" ? offer.placementFr : offer.placementEn}
               </p>
               <p className="mt-1 font-mono text-xs text-ink-soft">
@@ -186,6 +196,9 @@ export default async function AdsPage({ params }: Props) {
               {AD_OFFERS.map((offer) => (
                 <tr key={offer.id}>
                   <td className="px-3 py-3 font-medium text-navy">
+                    <span className="block font-mono text-[0.7rem] text-accent-deep">
+                      {offer.codes.join(" · ")}
+                    </span>
                     {locale === "fr" ? offer.placementFr : offer.placementEn}
                   </td>
                   {AD_DURATIONS.map((duration) => (
@@ -249,18 +262,9 @@ export default async function AdsPage({ params }: Props) {
         </ul>
       </section>
 
-      <section className="mt-10 border border-line bg-paper-deep/40 px-5 py-6 sm:px-7">
-        <h2 className="text-base font-semibold text-navy sm:text-lg">{text.contact}</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          {text.contactLead}
-        </p>
-        <a
-          href="mailto:info@africa-insight.org?subject=Africa%20Insight%20advertising"
-          className="mt-4 inline-flex min-h-11 items-center bg-navy px-4 text-sm font-medium text-paper hover:bg-navy/90"
-        >
-          {text.mail}
-        </a>
-      </section>
+      <div className="mt-10">
+        <AdsBookingForm locale={locale} initialZone={initialZone} />
+      </div>
 
       <p className="mt-10 sm:mt-12">
         <Link
