@@ -10,6 +10,8 @@ const STAFF_TO = (
   .map((value) => value.trim())
   .filter(Boolean);
 
+const CONTACT_EMAIL = "info@africa-insight.org";
+
 function fromAddress() {
   return (
     process.env.ADS_NOTIFY_FROM?.trim() ||
@@ -38,50 +40,90 @@ function escapeHtml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
+function logoUrl() {
+  return `${siteUrl()}/logo-africa-insight-mark.png`;
+}
+
+function signatureText() {
+  return ["", "—", "Jeff Buleli", "Manager", "Africa Insight", CONTACT_EMAIL, siteUrl()].join(
+    "\n",
+  );
+}
+
 function layout(input: {
   locale: "fr" | "en";
+  preheader: string;
   kicker: string;
   title: string;
   intro: string;
   rows: Array<[string, string]>;
-  footer: string;
+  note: string;
 }) {
+  const fr = input.locale === "fr";
   const rows = input.rows
     .map(
-      ([label, value]) => `
+      ([label, value], index) => `
         <tr>
-          <td style="padding:10px 0;border-bottom:1px solid #e6e0d6;color:#6b6258;font-size:13px;width:38%;vertical-align:top;">${escapeHtml(label)}</td>
-          <td style="padding:10px 0;border-bottom:1px solid #e6e0d6;color:#1a2b48;font-size:14px;font-weight:600;vertical-align:top;">${escapeHtml(value)}</td>
+          <td style="padding:12px 14px;${index === 0 ? "" : "border-top:1px solid #ebe6db;"}color:#6b6258;font-size:12px;letter-spacing:0.04em;text-transform:uppercase;width:38%;vertical-align:top;font-family:Arial,Helvetica,sans-serif;">${escapeHtml(label)}</td>
+          <td style="padding:12px 14px;${index === 0 ? "" : "border-top:1px solid #ebe6db;"}color:#1a2b48;font-size:14px;font-weight:600;vertical-align:top;font-family:Arial,Helvetica,sans-serif;">${escapeHtml(value)}</td>
         </tr>`,
     )
     .join("");
 
   return `<!DOCTYPE html>
 <html lang="${input.locale}">
-  <body style="margin:0;padding:0;background:#f4efe6;font-family:Georgia,'Times New Roman',serif;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4efe6;padding:28px 12px;">
-      <tr>
-        <td align="center">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#fffdf8;border:1px solid #e0d8cc;">
-            <tr>
-              <td style="background:#1a2b48;padding:22px 28px;">
-                <p style="margin:0;color:#f4efe6;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-family:Arial,sans-serif;">Africa Insight</p>
-                <p style="margin:8px 0 0;color:#ffffff;font-size:22px;line-height:1.3;">${escapeHtml(input.title)}</p>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:28px;">
-                <p style="margin:0 0 8px;color:#9a4b2f;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-family:Arial,sans-serif;">${escapeHtml(input.kicker)}</p>
-                <p style="margin:0 0 22px;color:#4d463e;font-size:15px;line-height:1.6;font-family:Arial,sans-serif;">${escapeHtml(input.intro)}</p>
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0">${rows}</table>
-                <p style="margin:24px 0 0;color:#6b6258;font-size:13px;line-height:1.6;font-family:Arial,sans-serif;">${escapeHtml(input.footer)}</p>
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-    </table>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>${escapeHtml(input.title)}</title>
+</head>
+<body style="margin:0;padding:0;background:#f7f4ee;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(input.preheader)}</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f7f4ee;padding:28px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border-radius:16px;border:1px solid #d4c8b5;overflow:hidden;">
+          <tr>
+            <td style="padding:22px 28px 16px;border-bottom:3px solid #1a2b48;background:#f7f4ee;">
+              <img src="${escapeHtml(logoUrl())}" width="168" height="65" alt="Africa Insight" style="display:block;border:0;height:52px;width:auto;max-width:200px;" />
+              <p style="margin:10px 0 0;font-size:12px;color:#9a4b2f;font-style:italic;">${
+                fr
+                  ? "L’Afrique expliquée — pas seulement racontée."
+                  : "Africa explained — not just reported."
+              }</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:26px 28px 8px;">
+              <p style="margin:0 0 8px;color:#9a4b2f;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-family:Arial,Helvetica,sans-serif;">${escapeHtml(input.kicker)}</p>
+              <h1 style="margin:0 0 14px;color:#1a2b48;font-size:24px;line-height:1.3;font-weight:700;">${escapeHtml(input.title)}</h1>
+              <p style="margin:0 0 20px;color:#3a342c;font-size:15px;line-height:1.65;">${escapeHtml(input.intro)}</p>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 20px;background:#f7f4ee;border:1px solid #ebe6db;border-radius:12px;overflow:hidden;">
+                ${rows}
+              </table>
+              <p style="margin:0 0 22px;color:#57534e;font-size:14px;line-height:1.65;">${escapeHtml(input.note)}</p>
+              <p style="margin:0 0 4px;color:#1a1714;font-size:15px;line-height:1.55;">
+                <strong>Jeff Buleli</strong><br />
+                <span style="color:#6f5210;font-size:14px;font-weight:600;">Manager</span><br />
+                <strong>Africa Insight</strong><br />
+                <a href="mailto:${CONTACT_EMAIL}" style="color:#1a2b48;text-decoration:none;font-weight:600;">${CONTACT_EMAIL}</a>
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:16px 28px 22px;border-top:1px solid #ebe6db;text-align:center;background:#f7f4ee;">
+              <p style="margin:0;font-size:11px;line-height:1.5;color:#314158;">
+                © Africa Insight · ${fr ? "Analyse indépendante" : "Independent analysis"}<br />
+                <a href="${escapeHtml(siteUrl())}" style="color:#1a2b48;text-decoration:none;">www.africa-insight.org</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
 </html>`;
 }
 
@@ -148,15 +190,20 @@ export async function sendAdInquiryEmails(inquiry: AdInquiryRow): Promise<{
 
   const staffHtml = layout({
     locale: "fr",
+    preheader: `Nouvelle demande ${inquiry.reference} · ${inquiry.company}`,
     kicker: "Nouvelle demande",
     title: `Régie · ${inquiry.reference}`,
     intro: `${inquiry.company} a envoyé une demande de réservation depuis ${adsUrl}.`,
     rows: inquiryRows(inquiry, "fr"),
-    footer: "Répondez directement à cet email pour joindre l’annonceur.",
+    note: "Répondez directement à cet email pour joindre l’annonceur.",
   });
 
   const userHtml = layout({
     locale,
+    preheader:
+      locale === "fr"
+        ? `Votre demande ${inquiry.reference} est enregistrée.`
+        : `Your request ${inquiry.reference} is recorded.`,
     kicker: locale === "fr" ? "Demande reçue" : "Request received",
     title:
       locale === "fr"
@@ -167,7 +214,7 @@ export async function sendAdInquiryEmails(inquiry: AdInquiryRow): Promise<{
         ? "Merci. La régie Africa Insight a bien reçu votre demande. Nous confirmons la disponibilité, le prix et les dates par email."
         : "Thank you. The Africa Insight advertising desk has received your request. We will confirm availability, price, and dates by email.",
     rows,
-    footer:
+    note:
       locale === "fr"
         ? `Conservez la référence ${inquiry.reference}. Aucun paiement n’est demandé à cette étape.`
         : `Keep reference ${inquiry.reference}. No payment is requested at this stage.`,
@@ -177,7 +224,7 @@ export async function sendAdInquiryEmails(inquiry: AdInquiryRow): Promise<{
     to: STAFF_TO,
     subject: `[Africa Insight] Demande pub ${inquiry.reference} · ${inquiry.company}`,
     html: staffHtml,
-    text: `Nouvelle demande ${inquiry.reference}\n\n${text}`,
+    text: `Nouvelle demande ${inquiry.reference}\n\n${text}${signatureText()}`,
     replyTo: inquiry.email,
   });
 
@@ -189,10 +236,11 @@ export async function sendAdInquiryEmails(inquiry: AdInquiryRow): Promise<{
         : `Africa Insight · request ${inquiry.reference} received`,
     html: userHtml,
     text:
-      locale === "fr"
+      (locale === "fr"
         ? `Votre demande ${inquiry.reference} est enregistrée.\n\n${text}`
-        : `Your request ${inquiry.reference} is recorded.\n\n${text}`,
-    replyTo: "info@africa-insight.org",
+        : `Your request ${inquiry.reference} is recorded.\n\n${text}`) +
+      signatureText(),
+    replyTo: CONTACT_EMAIL,
   });
 
   return { staff, user };
