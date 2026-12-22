@@ -123,7 +123,7 @@ const fr: Dictionary = {
   contactError: "Envoi impossible. Réessayez dans un moment.",
   navAbout: "À propos",
   navLegal: "Mentions légales",
-  navSupport: "Soutenir",
+  navSupport: "Don",
 };
 
 const en: Dictionary = {
@@ -183,7 +183,7 @@ const en: Dictionary = {
   contactError: "Could not send. Please try again shortly.",
   navAbout: "About",
   navLegal: "Legal notice",
-  navSupport: "Support",
+  navSupport: "Donate",
 };
 
 export function t(locale: Locale): Dictionary {

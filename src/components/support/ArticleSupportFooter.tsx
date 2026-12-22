@@ -5,12 +5,12 @@ const COPY = {
   fr: {
     kicker: "Soutien éditorial",
     line: "Africa Insight est gratuit. Un don volontaire aide à financer l’hébergement et la sécurité, sans influence sur le reportage.",
-    cta: "Soutenir le média →",
+    cta: "Faire un don →",
   },
   en: {
-    kicker: "Reader support",
+    kicker: "Reader gifts",
     line: "Africa Insight is free to read. Voluntary gifts help cover hosting and security—with no effect on our reporting.",
-    cta: "Support the newsroom →",
+    cta: "Donate →",
   },
 } as const;
 

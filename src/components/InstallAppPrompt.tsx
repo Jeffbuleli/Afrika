@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DONATE_POPUP_EVENT } from "@/components/support/ArticleDonatePopup";
 import { t, type Locale } from "@/lib/i18n";
 
 const DISMISS_KEY = "ai-install-dismissed-v2";
@@ -70,6 +71,7 @@ export function InstallAppPrompt({ locale }: { locale: Locale }) {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(
     null,
   );
+  const [donateOpen, setDonateOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -120,7 +122,18 @@ export function InstallAppPrompt({ locale }: { locale: Locale }) {
     };
   }, []);
 
-  if (!visible) return null;
+  useEffect(() => {
+    const onDonate = (event: Event) => {
+      const open = Boolean(
+        (event as CustomEvent<{ open?: boolean }>).detail?.open,
+      );
+      setDonateOpen(open);
+    };
+    window.addEventListener(DONATE_POPUP_EVENT, onDonate);
+    return () => window.removeEventListener(DONATE_POPUP_EVENT, onDonate);
+  }, []);
+
+  if (!visible || donateOpen) return null;
 
   const onInstall = async () => {
     setError(null);

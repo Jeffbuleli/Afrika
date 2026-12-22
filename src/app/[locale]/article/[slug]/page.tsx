@@ -18,7 +18,7 @@ import { articleShareImageUrl, pageAlternates, shareImages } from "@/lib/seo";
 import { articleKeywords } from "@/lib/seo-keywords";
 import { renderArticleMarkdown } from "@/lib/markdown";
 import { ArticleSupportFooter } from "@/components/support/ArticleSupportFooter";
-import { ArticleReadTracker } from "@/components/support/SupportReminderBar";
+import { ArticleDonatePopup } from "@/components/support/ArticleDonatePopup";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -111,7 +111,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <article key={`${locale}-${slug}`} lang={locale}>
-      <ArticleReadTracker />
+      <ArticleDonatePopup locale={locale} />
       <JsonLd
         data={articleJsonLd({
           title: article.title,

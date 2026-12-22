@@ -10,14 +10,14 @@ type Props = { params: Promise<{ locale: string }> };
 
 const TEXT = {
   fr: {
-    title: "Soutenir",
+    title: "Don",
     lead: "Lecture gratuite. Dons volontaires en stablecoins pour serveurs et sécurité — sans influence éditoriale.",
     crypto: "Stablecoins",
     cryptoHint: "USDT ou USDC — vérifiez le réseau avant envoi.",
     back: "Accueil",
   },
   en: {
-    title: "Support",
+    title: "Donate",
     lead: "Free to read. Voluntary stablecoin gifts for hosting and security — editorial independence unchanged.",
     crypto: "Stablecoins",
     cryptoHint: "USDT or USDC — check the network before sending.",

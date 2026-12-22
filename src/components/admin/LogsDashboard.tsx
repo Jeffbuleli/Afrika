@@ -43,6 +43,8 @@ type AuthRow = {
 type SortDir = "asc" | "desc";
 
 const LOG_LIMIT = LOG_RETENTION;
+const PAGE_SIZES = [20, 40, 50] as const;
+type PageSize = (typeof PAGE_SIZES)[number];
 
 type AudienceGranularity = "D" | "W" | "M";
 
@@ -331,6 +333,77 @@ function ExternalLink({
   );
 }
 
+function LogPager({
+  page,
+  pageCount,
+  pageSize,
+  total,
+  onPage,
+  onPageSize,
+}: {
+  page: number;
+  pageCount: number;
+  pageSize: PageSize;
+  total: number;
+  onPage: (page: number) => void;
+  onPageSize: (size: PageSize) => void;
+}) {
+  const from = total === 0 ? 0 : page * pageSize + 1;
+  const to = Math.min(total, (page + 1) * pageSize);
+  return (
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft">
+      <p>
+        {from}–{to} / {total}
+      </p>
+      <div className="flex flex-wrap items-center gap-2">
+        <div
+          className="inline-flex border border-line"
+          role="group"
+          aria-label="Lignes par page"
+        >
+          {PAGE_SIZES.map((size) => (
+            <button
+              key={size}
+              type="button"
+              onClick={() => onPageSize(size)}
+              className={`min-w-10 px-2.5 py-1.5 text-xs ${
+                pageSize === size
+                  ? "bg-navy text-paper"
+                  : "text-ink-soft hover:text-ink"
+              }`}
+            >
+              {size}
+            </button>
+          ))}
+        </div>
+        <div className="inline-flex border border-line">
+          <button
+            type="button"
+            aria-label="Page précédente"
+            disabled={page <= 0}
+            onClick={() => onPage(page - 1)}
+            className="min-w-10 px-3 py-1.5 text-base leading-none text-navy disabled:text-ink-soft/40"
+          >
+            ‹
+          </button>
+          <span className="border-x border-line px-3 py-1.5 text-xs text-ink">
+            {page + 1}/{pageCount}
+          </span>
+          <button
+            type="button"
+            aria-label="Page suivante"
+            disabled={page >= pageCount - 1}
+            onClick={() => onPage(page + 1)}
+            className="min-w-10 px-3 py-1.5 text-base leading-none text-navy disabled:text-ink-soft/40"
+          >
+            ›
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function SortButton({
   label,
   active,
@@ -372,6 +445,9 @@ export function LogsDashboard() {
   const [visitSortDir, setVisitSortDir] = useState<SortDir>("desc");
   const [authSortKey, setAuthSortKey] = useState<keyof AuthRow>("createdAt");
   const [authSortDir, setAuthSortDir] = useState<SortDir>("desc");
+  const [pageSize, setPageSize] = useState<PageSize>(20);
+  const [visitPage, setVisitPage] = useState(0);
+  const [authPage, setAuthPage] = useState(0);
 
   const load = useCallback(async () => {
     try {
@@ -431,6 +507,31 @@ export function LogsDashboard() {
     return sortRows(auth, authSortKey, authSortDir);
   }, [auth, authSortDir, authSortKey]);
 
+  const visitPageCount = Math.max(1, Math.ceil(sortedVisits.length / pageSize));
+  const authPageCount = Math.max(1, Math.ceil(sortedAuth.length / pageSize));
+  const pagedVisits = sortedVisits.slice(
+    visitPage * pageSize,
+    visitPage * pageSize + pageSize,
+  );
+  const pagedAuth = sortedAuth.slice(
+    authPage * pageSize,
+    authPage * pageSize + pageSize,
+  );
+
+  useEffect(() => {
+    setVisitPage((page) => Math.min(page, visitPageCount - 1));
+  }, [visitPageCount]);
+
+  useEffect(() => {
+    setAuthPage((page) => Math.min(page, authPageCount - 1));
+  }, [authPageCount]);
+
+  function changePageSize(size: PageSize) {
+    setPageSize(size);
+    setVisitPage(0);
+    setAuthPage(0);
+  }
+
   const audienceRows = useMemo(() => {
     if (!audience?.days.length) return [];
     const agg = aggregateAudienceDays(audience.days, audienceMode);
@@ -453,19 +554,23 @@ export function LogsDashboard() {
   function toggleVisitSort(key: keyof VisitRow) {
     if (visitSortKey === key) {
       setVisitSortDir((dir) => (dir === "asc" ? "desc" : "asc"));
+      setVisitPage(0);
       return;
     }
     setVisitSortKey(key);
     setVisitSortDir(key === "createdAt" ? "desc" : "asc");
+    setVisitPage(0);
   }
 
   function toggleAuthSort(key: keyof AuthRow) {
     if (authSortKey === key) {
       setAuthSortDir((dir) => (dir === "asc" ? "desc" : "asc"));
+      setAuthPage(0);
       return;
     }
     setAuthSortKey(key);
     setAuthSortDir(key === "createdAt" ? "desc" : "asc");
+    setAuthPage(0);
   }
 
   return (
@@ -794,7 +899,7 @@ export function LogsDashboard() {
                   </td>
                 </tr>
               ) : (
-                sortedAuth.map((row) => (
+                pagedAuth.map((row) => (
                   <tr key={row.id} className="align-top hover:bg-paper-deep/50">
                     <td className="whitespace-nowrap px-3 py-2 text-xs">
                       {formatWhen(row.createdAt)}
@@ -824,6 +929,16 @@ export function LogsDashboard() {
             </tbody>
           </table>
         </div>
+      ) : null}
+      {tab === "auth" ? (
+        <LogPager
+          page={authPage}
+          pageCount={authPageCount}
+          pageSize={pageSize}
+          total={sortedAuth.length}
+          onPage={setAuthPage}
+          onPageSize={changePageSize}
+        />
       ) : (
         <div className="mt-4 overflow-x-auto border border-line">
           <table className="min-w-full text-left text-sm">
@@ -903,7 +1018,7 @@ export function LogsDashboard() {
                   </td>
                 </tr>
               ) : (
-                sortedVisits.map((row) => (
+                pagedVisits.map((row) => (
                   <tr key={row.id} className="align-top hover:bg-paper-deep/50">
                     <td className="whitespace-nowrap px-3 py-2 text-xs">
                       {formatWhen(row.createdAt)}
@@ -940,6 +1055,16 @@ export function LogsDashboard() {
           </table>
         </div>
       )}
+      {tab === "visits" ? (
+        <LogPager
+          page={visitPage}
+          pageCount={visitPageCount}
+          pageSize={pageSize}
+          total={sortedVisits.length}
+          onPage={setVisitPage}
+          onPageSize={changePageSize}
+        />
+      ) : null}
     </div>
   );
 }

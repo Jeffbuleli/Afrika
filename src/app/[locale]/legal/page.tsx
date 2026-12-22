@@ -103,7 +103,7 @@ export default async function LegalPage({ params }: Props) {
             <p className="mt-3 text-ink-soft">
               Dons optionnels (mobile money, stablecoins) :{" "}
               <Link href="/fr/support" className="text-accent-deep hover:underline">
-                Soutenir
+                Don
               </Link>
               . Articles gratuits.
             </p>
@@ -190,7 +190,7 @@ export default async function LegalPage({ params }: Props) {
             <p className="mt-3 text-ink-soft">
               Optional gifts (mobile money, stablecoins):{" "}
               <Link href="/en/support" className="text-accent-deep hover:underline">
-                Support
+                Donate
               </Link>
               . Articles stay free.
             </p>

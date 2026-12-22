@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { InstallAppPrompt } from "@/components/InstallAppPrompt";
-import { SupportReminderBar } from "@/components/support/SupportReminderBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { VisitBeacon } from "@/components/VisitBeacon";
@@ -23,16 +22,11 @@ export default async function LocaleLayout({
     <>
       <VisitBeacon locale={locale} />
       <SiteHeader locale={locale} categories={categories} />
-      <main
-        key={locale}
-        className="flex-1 pb-[var(--support-reminder-inset,0px)]"
-        lang={locale}
-      >
+      <main key={locale} className="flex-1" lang={locale}>
         {children}
       </main>
       <SiteFooter locale={locale} />
       <InstallAppPrompt locale={locale} />
-      <SupportReminderBar locale={locale} />
     </>
   );
 }
