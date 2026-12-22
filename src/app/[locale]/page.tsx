@@ -215,11 +215,13 @@ export default async function HomePage({
       <HomeAdBand locale={locale} />
       <AdPlacement locale={locale} slotName="ADSENSE_SLOT_HOME" />
       <SecondaryTrio articles={trio} locale={locale} />
+      <HomeAdBand locale={locale} variant="mid" />
       <CategorySections
         categories={categories}
         byCategory={byCategory}
         locale={locale}
       />
+      <HomeAdBand locale={locale} variant="bottom" />
       <ContactSuggestions locale={locale} />
     </>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ArticleCardData } from "@/components/HeroFeatured";
+import { HouseAdSlot } from "@/components/ads/HouseAdSlot";
 import { CoverPhoto } from "@/components/CoverPhoto";
 import { coverAlt } from "@/lib/articles";
 import { formatExcerpt } from "@/lib/excerpt";
@@ -122,6 +123,15 @@ export function TopStoriesGrid({
                 </Link>
               );
             })}
+          </div>
+
+          <div className="mt-6">
+            <HouseAdSlot
+              locale={locale}
+              slot="home-rail-rectangle"
+              hint="300 × 250"
+              className="min-h-[12.5rem]"
+            />
           </div>
         </aside>
       </div>

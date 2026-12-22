@@ -2,6 +2,11 @@ export const AD_SLOT_IDS = [
   "home-leaderboard",
   "home-rectangle-a",
   "home-rectangle-b",
+  "home-rail-rectangle",
+  "home-mid-leaderboard",
+  "home-feed-leaderboard-a",
+  "home-feed-leaderboard-b",
+  "home-bottom-leaderboard",
   "article-rail-left-top",
   "article-rail-left-bottom",
   "article-rail-right-top",
@@ -43,6 +48,31 @@ export const AD_SLOT_LABELS: Record<
     fr: "Accueil · rectangle droit",
     en: "Homepage · right rectangle",
     format: "300 × 250",
+  },
+  "home-rail-rectangle": {
+    fr: "Accueil · rectangle colonne une",
+    en: "Homepage · top stories rail",
+    format: "300 × 250",
+  },
+  "home-mid-leaderboard": {
+    fr: "Accueil · bandeau après les dernières",
+    en: "Homepage · leaderboard after latest",
+    format: "728 × 90",
+  },
+  "home-feed-leaderboard-a": {
+    fr: "Accueil · bandeau rubriques haut",
+    en: "Homepage · upper section leaderboard",
+    format: "728 × 90",
+  },
+  "home-feed-leaderboard-b": {
+    fr: "Accueil · bandeau rubriques bas",
+    en: "Homepage · lower section leaderboard",
+    format: "728 × 90",
+  },
+  "home-bottom-leaderboard": {
+    fr: "Accueil · bandeau avant contact",
+    en: "Homepage · leaderboard before contact",
+    format: "728 × 90",
   },
   "article-rail-left-top": {
     fr: "Article · rail gauche haut",

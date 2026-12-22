@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { ArticleCardData } from "@/components/HeroFeatured";
+import { HomeAdBand } from "@/components/ads/HomeAdBand";
 import { CoverPhoto } from "@/components/CoverPhoto";
 import { PaginationControls } from "@/components/Pagination";
 import { categoryBlurb } from "@/lib/category-blurbs";
@@ -371,16 +372,19 @@ export function CategorySections({
   return (
     <section className="border-t site-rule" aria-label={locale === "en" ? "Sections" : "Rubriques"}>
       {active.map((category, index) => (
-        <CategorySectionBand
-          key={category.id}
-          category={category}
-          items={byCategory[category.slug] || []}
-          locale={locale}
-          layout={layoutForIndex(index)}
-          index={index}
-          active={activeSlug === category.slug}
-          onActive={setActiveSlug}
-        />
+        <div key={category.id}>
+          <CategorySectionBand
+            category={category}
+            items={byCategory[category.slug] || []}
+            locale={locale}
+            layout={layoutForIndex(index)}
+            index={index}
+            active={activeSlug === category.slug}
+            onActive={setActiveSlug}
+          />
+          {index === 1 ? <HomeAdBand locale={locale} variant="feed-a" /> : null}
+          {index === 4 ? <HomeAdBand locale={locale} variant="feed-b" /> : null}
+        </div>
       ))}
     </section>
   );
