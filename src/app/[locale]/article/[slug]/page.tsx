@@ -18,7 +18,9 @@ import { articleShareImageUrl, pageAlternates, shareImages } from "@/lib/seo";
 import { articleKeywords } from "@/lib/seo-keywords";
 import { renderArticleMarkdown } from "@/lib/markdown";
 import { ArticleSupportFooter } from "@/components/support/ArticleSupportFooter";
-import { ArticleDonatePopup } from "@/components/support/ArticleDonatePopup";
+import { ArticleAdsPopup } from "@/components/ads/ArticleAdsPopup";
+import { ArticleAdRails } from "@/components/ads/ArticleAdRails";
+import { HouseAdSlot } from "@/components/ads/HouseAdSlot";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -111,7 +113,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <article key={`${locale}-${slug}`} lang={locale}>
-      <ArticleDonatePopup locale={locale} />
+      <ArticleAdsPopup locale={locale} />
       <JsonLd
         data={articleJsonLd({
           title: article.title,
@@ -136,12 +138,14 @@ export default async function ArticlePage({ params }: Props) {
         alt={coverAlt(article, locale)}
         priority
         fit="cover"
-        className="h-[42vh] min-h-[280px] w-full bg-ink"
+        className="h-[36vh] min-h-[220px] w-full bg-ink sm:h-[42vh] sm:min-h-[280px]"
         sizes="100vw"
       />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mx-auto max-w-[68ch] -mt-16 relative bg-paper px-4 sm:px-8 py-8 sm:py-10 border border-line">
+        <div className="-mt-12 sm:-mt-16 lg:grid lg:grid-cols-[minmax(0,140px)_minmax(0,68ch)_minmax(0,140px)] lg:items-start lg:justify-center lg:gap-4 xl:grid-cols-[minmax(0,200px)_minmax(0,68ch)_minmax(0,200px)] xl:gap-5">
+        <ArticleAdRails locale={locale} side="left" />
+        <div className="relative mx-auto max-w-[68ch] border border-line bg-paper px-4 py-8 sm:px-8 sm:py-10 lg:mx-0">
           <p className="text-xs uppercase tracking-[0.18em] text-ink-soft">
             <Link
               href={`/${locale}/${article.categorySlug}`}
@@ -153,7 +157,7 @@ export default async function ArticlePage({ params }: Props) {
               ? ` - ${formatDate(article.publishedAt, locale)}`
               : ""}
           </p>
-          <h1 className="mt-4 text-3xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.12]">
+          <h1 className="mt-4 text-[1.7rem] font-semibold leading-[1.15] tracking-[-0.035em] sm:text-4xl lg:text-5xl">
             {article.title}
           </h1>
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-soft border-t border-b site-rule py-4">
@@ -187,6 +191,24 @@ export default async function ArticlePage({ params }: Props) {
           />
           <ArticleSupportFooter locale={locale} />
           <AdPlacement locale={locale} slotName="ADSENSE_SLOT_ARTICLE" />
+          <div className="mt-8 grid gap-3 md:grid-cols-2 lg:hidden">
+            <HouseAdSlot
+              locale={locale}
+              slot="article-inline-a"
+              hint="300 × 250"
+              className="min-h-[10rem] sm:min-h-[12.5rem]"
+            />
+            <div className="hidden md:block">
+              <HouseAdSlot
+                locale={locale}
+                slot="article-inline-b"
+                hint="300 × 250"
+                className="min-h-[12.5rem]"
+              />
+            </div>
+          </div>
+        </div>
+        <ArticleAdRails locale={locale} side="right" />
         </div>
 
         {related.length > 0 ? (

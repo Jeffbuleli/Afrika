@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DONATE_POPUP_EVENT } from "@/components/support/ArticleDonatePopup";
+import { ADS_POPUP_EVENT } from "@/components/ads/ArticleAdsPopup";
 import { t, type Locale } from "@/lib/i18n";
 
 const DISMISS_KEY = "ai-install-dismissed-v2";
@@ -129,8 +129,8 @@ export function InstallAppPrompt({ locale }: { locale: Locale }) {
       );
       setDonateOpen(open);
     };
-    window.addEventListener(DONATE_POPUP_EVENT, onDonate);
-    return () => window.removeEventListener(DONATE_POPUP_EVENT, onDonate);
+    window.addEventListener(ADS_POPUP_EVENT, onDonate);
+    return () => window.removeEventListener(ADS_POPUP_EVENT, onDonate);
   }, []);
 
   if (!visible || donateOpen) return null;

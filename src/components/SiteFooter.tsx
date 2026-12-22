@@ -47,6 +47,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               {copy.navSupport}
             </Link>
             <Link
+              href={`/${locale}/ads`}
+              className="text-ink-soft underline-offset-4 hover:text-ink hover:underline"
+            >
+              {copy.navAds}
+            </Link>
+            <Link
               href={`/${locale}#contact`}
               className="text-ink-soft underline-offset-4 hover:text-ink hover:underline"
             >

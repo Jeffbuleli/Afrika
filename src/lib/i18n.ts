@@ -64,6 +64,7 @@ type Dictionary = {
   navAbout: string;
   navLegal: string;
   navSupport: string;
+  navAds: string;
 };
 
 const fr: Dictionary = {
@@ -124,6 +125,7 @@ const fr: Dictionary = {
   navAbout: "À propos",
   navLegal: "Mentions légales",
   navSupport: "Don",
+  navAds: "Publicité",
 };
 
 const en: Dictionary = {
@@ -184,6 +186,7 @@ const en: Dictionary = {
   navAbout: "About",
   navLegal: "Legal notice",
   navSupport: "Donate",
+  navAds: "Advertise",
 };
 
 export function t(locale: Locale): Dictionary {

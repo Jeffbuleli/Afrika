@@ -23,7 +23,7 @@ export default async function AdminLayout({
   return (
     <div className="min-h-screen bg-paper">
       <header className="border-b border-line bg-paper-deep">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-4">
           <div>
             <Link
               href="/admin"
@@ -35,7 +35,7 @@ export default async function AdminLayout({
               <p className="text-xs text-ink-soft mt-1">{session.email}</p>
             ) : null}
           </div>
-          <div className="flex items-center gap-4 text-sm">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
             {session ? (
               <>
                 <Link
@@ -43,6 +43,9 @@ export default async function AdminLayout({
                   className="text-ink-soft hover:text-ink"
                 >
                   Messages
+                </Link>
+                <Link href="/admin/ads" className="text-ink-soft hover:text-ink">
+                  Publicité
                 </Link>
                 <Link href="/admin/logs" className="text-ink-soft hover:text-ink">
                   Logs

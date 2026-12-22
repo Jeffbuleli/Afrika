@@ -91,10 +91,15 @@ export default async function LegalPage({ params }: Props) {
           <section>
             <h2 className="text-lg font-semibold text-navy">Publicité</h2>
             <p className="mt-3 text-ink-soft">
-              Le site peut afficher des annonces Google AdSense. Google et ses
-              partenaires peuvent déposer des cookies pour mesurer et personnaliser
-              ces annonces. Vous pouvez gérer les annonces personnalisées dans
-              les paramètres Google Ads.
+              Le site peut afficher des annonces Google AdSense et des
+              emplacements vendus en direct. Les annonces directes sont
+              toujours libellées Publicité. Tarifs et conditions :{" "}
+              <Link href="/fr/ads" className="text-accent-deep hover:underline">
+                Publicité
+              </Link>
+              . Google et ses partenaires peuvent déposer des cookies pour
+              mesurer et personnaliser les annonces AdSense. Vous pouvez gérer
+              les annonces personnalisées dans les paramètres Google Ads.
             </p>
           </section>
 
@@ -179,9 +184,14 @@ export default async function LegalPage({ params }: Props) {
           <section>
             <h2 className="text-lg font-semibold text-navy">Advertising</h2>
             <p className="mt-3 text-ink-soft">
-              The site may show Google AdSense ads. Google and its partners may
-              use cookies to measure and personalise those ads. You can control
-              personalised ads in Google Ads settings.
+              The site may show Google AdSense ads and direct-sold placements.
+              Direct ads are always labelled Advertisement. Rates and terms:{" "}
+              <Link href="/en/ads" className="text-accent-deep hover:underline">
+                Advertise
+              </Link>
+              . Google and its partners may use cookies to measure and
+              personalise AdSense ads. You can control personalised ads in
+              Google Ads settings.
             </p>
           </section>
 
