@@ -19,6 +19,7 @@ import { articleKeywords } from "@/lib/seo-keywords";
 import { renderArticleMarkdown } from "@/lib/markdown";
 import { ArticleSupportFooter } from "@/components/support/ArticleSupportFooter";
 import { ArticleAdsPopup } from "@/components/ads/ArticleAdsPopup";
+import { isArticleAdsPopupEnabled } from "@/lib/ads-flags";
 import { ArticleAdRails } from "@/components/ads/ArticleAdRails";
 import { HouseAdSlot } from "@/components/ads/HouseAdSlot";
 
@@ -113,7 +114,9 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <article key={`${locale}-${slug}`} lang={locale}>
-      <ArticleAdsPopup locale={locale} />
+      {isArticleAdsPopupEnabled() ? (
+        <ArticleAdsPopup locale={locale} />
+      ) : null}
       <JsonLd
         data={articleJsonLd({
           title: article.title,
